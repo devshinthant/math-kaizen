@@ -1,0 +1,517 @@
+# Problem bank. Format:
+# ## id | domain | tier | rating | key idea | other ideas (comma list)
+# Q: question  A: integer answer  H: hint (in order, 3 or 4)  S: solution step  I: insight
+# E: wrong answer | error tag | explanation
+# Math goes between $...$. Use \lt and \gt instead of < and >.
+
+## nt1a | NT | 1 | 820 | mod |
+Q: What is the remainder when $2026$ is divided by $9$?
+A: 1
+H: Is there a shortcut for dividing by 9 that doesn't need long division?
+H: A number leaves the same remainder mod 9 as the sum of its digits.
+H: $2+0+2+6 = 10$, and $10 = 9 + 1$.
+S: Since $10 \equiv 1 \pmod 9$, every power of 10 is $\equiv 1$, so a number is congruent to its digit sum.
+S: Digit sum $2+0+2+6 = 10 \equiv 1 \pmod 9$.
+I: Mod 9 (and mod 3), a number behaves like its digit sum.
+E: 10 | slip | 10 is the digit sum; reduce it once more mod 9.
+## nt1b | NT | 1 | 860 | primes |
+Q: How many positive divisors does $72$ have?
+A: 12
+H: Listing works but is easy to get wrong. What describes every divisor at once?
+H: Write $72$ as a product of prime powers.
+H: $72 = 2^3 \cdot 3^2$. A divisor is $2^a 3^b$ with $0 \le a \le 3$ and $0 \le b \le 2$.
+S: $72 = 2^3 \cdot 3^2$.
+S: The exponent of 2 has 4 choices and the exponent of 3 has 3: $4 \cdot 3 = 12$.
+I: $n = p^a q^b \cdots$ has $(a+1)(b+1)\cdots$ divisors.
+E: 6 | wrong-tool | $3 \cdot 2$ forgets that exponent 0 is allowed: use $(3+1)(2+1)$.
+E: 10 | missed-case | Listing missed some. Count with the prime factorization instead.
+## nt1c | NT | 1 | 880 | small | mod
+Q: What is the units digit of $3^{2026}$?
+A: 9
+H: Write down the units digits of $3^1, 3^2, 3^3, 3^4, 3^5$. Notice anything?
+H: Try small cases until the pattern repeats.
+H: The units digits cycle $3, 9, 7, 1$ with period 4. Where does $2026$ land in that cycle?
+S: Units digits of powers of 3: $3, 9, 7, 1, 3, 9, \dots$ (period 4).
+S: $2026 = 4 \cdot 506 + 2$, so the units digit matches $3^2 = 9$.
+I: Powers mod 10 always cycle; find the period, then reduce the exponent.
+E: 3 | off-by-one | Remainder 2 points to the second term of the cycle, $9$.
+E: 7 | off-by-one | Check the position: $2026 \equiv 2 \pmod 4$ means the second term.
+## nt2a | NT | 2 | 1050 | mod | small
+Q: For how many positive integers $n \le 100$ is $n^2 + n + 1$ divisible by $7$?
+A: 29
+H: Does divisibility by 7 depend on all of $n$, or only on something smaller about $n$?
+H: Reduce modulo 7: if $n \equiv r \pmod 7$ then $n^2 + n + 1 \equiv r^2 + r + 1$. Infinitely many $n$ become only 7 cases.
+H: Check $r = 0, 1, \dots, 6$. Which values of $r^2 + r + 1$ are multiples of 7?
+H: Only $r = 2$ (gives 7) and $r = 4$ (gives 21) work. Now count $n \le 100$ with $n \equiv 2$ or $n \equiv 4 \pmod 7$.
+S: Divisibility by 7 depends only on $n \bmod 7$.
+S: Residues $r = 0..6$ give $r^2 + r + 1 \equiv 1, 3, 0, 6, 0, 3, 1 \pmod 7$.
+S: So $n \equiv 2$ or $n \equiv 4 \pmod 7$.
+S: $n \equiv 2$: $2, 9, \dots, 100$ gives $15$ values. $n \equiv 4$: $4, 11, \dots, 95$ gives $14$ values.
+S: Total $15 + 14 = 29$.
+I: When a question asks about divisibility by $m$, the infinite problem collapses to $m$ cases. Reduce first, then count.
+E: 15 | missed-case | You found residue 2 but missed $r = 4$. Always check all 7 residues.
+E: 14 | missed-case | You found residue 4 but missed $r = 2$. Check every residue.
+E: 28 | off-by-one | $2, 9, \dots, 100$ includes 100 itself: 15 terms, not 14.
+E: 30 | off-by-one | The class $n \equiv 4$ stops at 95, since 102 is too big: 14 terms.
+## nt2b | NT | 2 | 1010 | mod | primes
+Q: What is the smallest positive integer that leaves remainder $1$ when divided by each of $2, 3, 4, 5, 6$, and is divisible by $7$?
+A: 301
+H: If $n$ leaves remainder 1 for all those divisors, what can you say about $n - 1$?
+H: $n - 1$ is a multiple of $\mathrm{lcm}(2,3,4,5,6)$.
+H: $\mathrm{lcm} = 60$, so $n$ is one of $61, 121, 181, 241, 301, \dots$. Which is the first multiple of 7?
+S: $n - 1$ is divisible by $\mathrm{lcm}(2,3,4,5,6) = 60$, so $n = 60k + 1$.
+S: Mod 7: $60k + 1 \equiv 4k + 1 \equiv 0$, so $k \equiv 5 \pmod 7$.
+S: $k = 5$ gives $n = 301 = 7 \cdot 43$.
+I: The same remainder for several divisors means $n - r$ is a multiple of their lcm.
+E: 61 | misread | 61 leaves remainder 1, but it isn't divisible by 7.
+E: 721 | wrong-tool | $720 = 6!$ works, but the lcm is only 60, so a smaller answer exists.
+## nt2c | NT | 2 | 1080 | primes |
+Q: How many zeros are at the end of $100!$?
+A: 24
+H: A trailing zero comes from a factor of 10. What makes a 10?
+H: Count prime factors: each zero needs one 2 and one 5. Which is scarcer?
+H: Count the 5s: each multiple of 5 gives one, and each multiple of 25 gives an extra one.
+S: Zeros = number of factors of 5 in $100!$ (2s are plentiful).
+S: $\lfloor 100/5 \rfloor + \lfloor 100/25 \rfloor = 20 + 4 = 24$.
+I: Count the scarcer prime, including higher powers like $25 = 5^2$.
+E: 20 | missed-case | Multiples of 25 contribute a second factor of 5.
+E: 11 | wrong-tool | Count factors of 5, not numbers ending in 0.
+## nt3a | NT | 3 | 1220 | mod |
+Q: What is the remainder when $7^{100}$ is divided by $13$?
+A: 9
+H: $7^{100}$ is huge. Do the powers of 7 mod 13 repeat?
+H: Fermat's little theorem: $7^{12} \equiv 1 \pmod{13}$.
+H: $100 = 12 \cdot 8 + 4$, so you only need $7^4 \bmod 13$.
+S: By Fermat, $7^{12} \equiv 1 \pmod{13}$.
+S: $7^{100} = (7^{12})^8 \cdot 7^4 \equiv 7^4$.
+S: $7^2 = 49 \equiv 10$, and $10^2 = 100 \equiv 9 \pmod{13}$.
+I: For a prime $p$, exponents can be reduced mod $p - 1$.
+E: 10 | slip | That's $7^2$; you need $7^4 = (7^2)^2$.
+## nt3b | NT | 3 | 1260 | gcd | small
+Q: What is $\gcd(2^{40} - 1,\ 2^{24} - 1)$?
+A: 255
+H: Try a smaller version: what is $\gcd(2^4 - 1, 2^6 - 1)$?
+H: Euclid works on the exponents: $\gcd(2^a - 1, 2^b - 1) = 2^{\gcd(a,b)} - 1$.
+H: $\gcd(40, 24) = 8$.
+S: $2^{40} - 1 - 2^{16}(2^{24} - 1) = 2^{16} - 1$, so the gcd equals $\gcd(2^{24} - 1, 2^{16} - 1)$.
+S: The exponents follow Euclid: $(40, 24) \to (24, 16) \to (16, 8) \to (8, 0)$.
+S: The gcd is $2^8 - 1 = 255$.
+I: Subtracting a multiple shrinks a gcd problem without changing the answer.
+E: 256 | off-by-one | The gcd is $2^8 - 1$, not $2^8$.
+E: 8 | misread | 8 is the gcd of the exponents; the answer is $2^8 - 1$.
+## nt3c | NT | 3 | 1240 | factor |
+Q: How many ordered pairs of positive integers $(x, y)$ satisfy $\frac{1}{x} + \frac{1}{y} = \frac{1}{6}$?
+A: 9
+H: Clear the denominators. What equation do you get?
+H: $xy - 6x - 6y = 0$. Add something to both sides so it factors.
+H: $(x - 6)(y - 6) = 36$. Count the factor pairs.
+S: Clearing denominators: $xy - 6x - 6y = 0$, so $(x - 6)(y - 6) = 36$.
+S: If both factors were negative, both would be at most 5 in size, and their product couldn't be 36.
+S: So $x - 6$ is a positive divisor of 36: 9 choices, each giving one ordered pair.
+I: Simon's trick: $xy + ax + by$ factors after adding $ab$.
+E: 5 | missed-case | Ordered pairs: $(x, y)$ and $(y, x)$ count separately when $x \ne y$.
+E: 18 | missed-case | Negative factor pairs make $x$ or $y$ non-positive, so they don't count.
+## nt4a | NT | 4 | 1420 | mod | small
+Q: What are the last two digits of $3^{2026}$? (Answer as a number from 0 to 99.)
+A: 29
+H: Last two digits means working mod 100. Do powers of 3 cycle mod 100?
+H: Find the cycle length: compute $3^{10} \bmod 100$, then square it.
+H: $3^{10} \equiv 49$ and $3^{20} \equiv 49^2 \equiv 1 \pmod{100}$. Now reduce $2026$ mod 20.
+S: $3^{10} = 59049 \equiv 49$, and $49^2 = 2401 \equiv 1 \pmod{100}$, so $3^{20} \equiv 1$.
+S: $2026 = 20 \cdot 101 + 6$, so $3^{2026} \equiv 3^6 = 729 \equiv 29$.
+I: The cycle length of a base mod $m$ can be much shorter than you'd expect. Find it.
+E: 9 | wrong-tool | That's only the last digit. You need the answer mod 100.
+E: 49 | slip | $49$ is $3^{10}$; the exponent reduces to $6$, not $10$.
+## nt4b | NT | 4 | 1440 | mod | small,incexc
+Q: For how many positive integers $n \le 1000$ is $n^2 - 1$ divisible by $24$?
+A: 333
+H: Test small $n$: for which $n \le 12$ is $n^2 - 1$ divisible by 24?
+H: Work mod 8 and mod 3 separately. Odd squares are $1 \bmod 8$; squares of non-multiples of 3 are $1 \bmod 3$.
+H: So $24 \mid n^2 - 1$ exactly when $n$ is coprime to 6. Count those up to 1000.
+S: $n^2 \equiv 1 \pmod 8$ exactly when $n$ is odd; $n^2 \equiv 1 \pmod 3$ exactly when $3 \nmid n$.
+S: Count $n \le 1000$ divisible by neither 2 nor 3: $1000 - 500 - 333 + 166 = 333$.
+I: Split a modulus into coprime prime-power parts and solve each part.
+E: 167 | missed-case | Multiples of 6 were subtracted twice; add them back.
+E: 334 | off-by-one | Recheck: $\lfloor 1000/3 \rfloor = 333$ and $\lfloor 1000/6 \rfloor = 166$.
+## nt4c | NT | 4 | 1480 | gcd | mod
+Q: What is the largest positive integer $n$ for which $n + 10$ divides $n^3 + 100$?
+A: 890
+H: Divide $n^3 + 100$ by $n + 10$. What is the remainder?
+H: Mod $n + 10$, $n \equiv -10$, so $n^3 + 100 \equiv -1000 + 100$.
+H: $n + 10$ must divide $900$. Make $n + 10$ as large as possible.
+S: Mod $n + 10$: $n^3 + 100 \equiv (-10)^3 + 100 = -900$.
+S: So $n + 10 \mid 900$; the largest choice is $n + 10 = 900$, giving $n = 890$.
+I: To test $d \mid f(n)$, replace $n$ by its value mod $d$: the remainder is a constant.
+E: 900 | misread | $900$ is $n + 10$; subtract 10.
+E: 1090 | slip | $(-10)^3 = -1000$, so the remainder is $-900$, not $-1100$.
+## c1a | COMB | 1 | 800 | case |
+Q: How many three-digit numbers have all three digits odd?
+A: 125
+H: Build the number one digit at a time. How many choices for each place?
+H: Independent choices multiply.
+H: Each of the 3 digits can be $1, 3, 5, 7$ or $9$.
+S: Each digit has 5 odd choices, and 0 isn't odd, so the leading digit is never 0.
+S: $5^3 = 125$.
+I: When choices are independent, multiply the number of options at each step.
+E: 15 | wrong-tool | Choices multiply, not add: $5 \cdot 5 \cdot 5$.
+## c1b | COMB | 1 | 840 | divide |
+Q: Twelve people meet and every pair shakes hands once. How many handshakes are there?
+A: 66
+H: How many hands does each person shake?
+H: Count from each person's view, then fix the double count.
+H: $12 \cdot 11$ counts every handshake twice.
+S: Each of 12 people shakes 11 hands: $12 \cdot 11 = 132$.
+S: Every handshake is counted by both people: $132 / 2 = 66$.
+I: If each object is counted exactly $k$ times, divide by $k$.
+E: 132 | missed-case | Each handshake was counted twice, once per person.
+E: 72 | misread | Nobody shakes their own hand: use 11, not 12.
+## c1c | COMB | 1 | 880 | incexc |
+Q: How many integers from $1$ to $100$ are multiples of $3$ or $5$?
+A: 47
+H: Count multiples of 3 and multiples of 5. Is anything counted twice?
+H: Inclusion–exclusion: $|A \cup B| = |A| + |B| - |A \cap B|$.
+H: Numbers divisible by both 3 and 5 are multiples of 15.
+S: Multiples of 3: 33. Multiples of 5: 20. Multiples of 15: 6.
+S: $33 + 20 - 6 = 47$.
+I: Add the parts, then subtract what you counted twice.
+E: 53 | missed-case | Multiples of 15 were counted twice; subtract them.
+## c2a | COMB | 2 | 1040 | comp |
+Q: How many four-digit numbers have at least one digit equal to $7$?
+A: 3168
+H: "At least one" has many cases: one 7, two 7s, and so on. Is the opposite easier?
+H: Count the complement: four-digit numbers with no 7 at all.
+H: There are 9000 four-digit numbers. Those with no 7: $8 \cdot 9 \cdot 9 \cdot 9$.
+S: Four-digit numbers: $9000$.
+S: No 7: the first digit has 8 choices (1–9 except 7), the others 9 each: $8 \cdot 729 = 5832$.
+S: $9000 - 5832 = 3168$.
+I: "At least one": count "none" and subtract.
+E: 3439 | missed-case | That counts strings with a leading zero. A four-digit number can't start with 0.
+E: 5832 | misread | That's the count with no 7; subtract it from 9000.
+## c2b | COMB | 2 | 1000 | divide |
+Q: In how many different ways can the letters of BANANA be arranged?
+A: 60
+H: If all six letters were different, how many arrangements would there be?
+H: Swapping identical letters gives the same word, so you overcounted. By how much?
+H: $6!$ counts each word $3! \cdot 2!$ times (the A's and the N's).
+S: $6! = 720$ if the letters were all different.
+S: Each word is counted $3! \cdot 2! = 12$ times: $720 / 12 = 60$.
+I: Arrangements with repeats: $\frac{n!}{a!\,b!\cdots}$.
+E: 720 | missed-case | Identical letters make many of those orders the same word.
+E: 120 | missed-case | Divide by both $3!$ (the A's) and $2!$ (the N's).
+## c2c | COMB | 2 | 1080 | bij |
+Q: How many paths go from $(0,0)$ to $(4,3)$ if each step moves one unit right or one unit up?
+A: 35
+H: Write a path as a list of moves. What do all paths have in common?
+H: Each path is a word with four R's and three U's.
+H: Choose which 3 of the 7 moves are U.
+S: Every path uses exactly 4 R moves and 3 U moves: 7 moves in total.
+S: Choose positions of the U's: $\binom{7}{3} = 35$.
+I: Turn the objects into words or choices you already know how to count.
+E: 12 | wrong-tool | $4 \cdot 3$ doesn't count paths. Encode each path as a word.
+## c3a | COMB | 3 | 1200 | bij |
+Q: How many solutions in non-negative integers does $a + b + c = 10$ have?
+A: 66
+H: Picture 10 identical stars split into 3 groups.
+H: Stars and bars: 10 stars and 2 bars in a row.
+H: Choose the positions of the 2 bars among 12 slots.
+S: Each solution matches a row of 10 stars and 2 bars.
+S: $\binom{12}{2} = 66$.
+I: Distributing $n$ identical items into $k$ boxes: $\binom{n+k-1}{k-1}$.
+E: 36 | misread | $\binom{9}{2}$ counts positive solutions; zero is allowed here.
+E: 55 | off-by-one | 10 stars plus 2 bars make 12 positions, not 11.
+## c3b | COMB | 3 | 1230 | pigeon |
+Q: What is the smallest number of integers you must choose from $\{1, 2, \dots, 20\}$ to be sure that two of them add up to $21$?
+A: 11
+H: Which pairs of numbers add up to 21?
+H: Pigeonhole: use those pairs as the boxes.
+H: There are 10 pairs $\{1,20\}, \{2,19\}, \dots, \{10,11\}$. How many picks can avoid a whole pair?
+S: The 10 pairs $\{k, 21-k\}$ cover $1$ to $20$.
+S: You can pick 10 numbers, one per pair, with no sum of 21, so 10 isn't enough.
+S: Any 11 picks put two numbers in the same pair. Answer: 11.
+I: Show both halves: an example that avoids it, and the pigeonhole that forces it.
+E: 10 | off-by-one | With 10 you can pick $1, \dots, 10$ and avoid it. A guarantee needs one more.
+## c3c | COMB | 3 | 1290 | invar | small
+Q: The numbers $1, 2, \dots, 10$ are on a board. A move erases two numbers $a, b$ and writes $a + b + ab$. After 9 moves one number remains. What is it?
+A: 39916799
+H: Does the order of the moves change the result? Try it with $1, 2, 3$.
+H: Look for an invariant. Notice $a + b + ab + 1 = (a+1)(b+1)$.
+H: The product of all the $(x + 1)$ on the board never changes.
+S: $(a+1)(b+1) = a + b + ab + 1$, so $\prod (x+1)$ never changes.
+S: At the start $\prod (x+1) = 2 \cdot 3 \cdots 11 = 11! = 39916800$.
+S: The final number $N$ has $N + 1 = 11!$, so $N = 39916799$.
+I: When a process looks complicated, find a quantity that never changes.
+E: 39916800 | off-by-one | That's $N + 1$; subtract 1.
+E: 3628799 | off-by-one | The factors are $(x+1)$ for $x = 1..10$, so the product is $11!$, not $10!$.
+## c4a | COMB | 4 | 1400 | recur | small
+Q: How many subsets of $\{1, 2, \dots, 10\}$ contain no two consecutive integers? (The empty set counts.)
+A: 144
+H: Solve it for $\{1\}$, $\{1,2\}$, $\{1,2,3\}$ first. Do the answers look familiar?
+H: Find a recursion: does the subset contain $n$ or not?
+H: If $n$ is in, then $n - 1$ is out: $a_n = a_{n-1} + a_{n-2}$.
+S: Let $a_n$ count such subsets of $\{1..n\}$. Without $n$: $a_{n-1}$. With $n$: $a_{n-2}$.
+S: $a_1 = 2$, $a_2 = 3$, then $5, 8, 13, 21, 34, 55, 89, 144$.
+S: $a_{10} = 144$.
+I: Split on the last element to get a recursion.
+E: 143 | misread | The empty set counts too.
+E: 89 | off-by-one | Check the start: $a_1 = 2$ (empty set and $\{1\}$), $a_2 = 3$.
+## c4b | COMB | 4 | 1450 | bij |
+Q: In how many ways can you choose 3 numbers from $\{1, 2, \dots, 20\}$ so that no two chosen numbers are consecutive?
+A: 816
+H: Call the chosen numbers $a \lt b \lt c$. What do the gaps between them have to satisfy?
+H: Shift them: map $(a, b, c)$ to $(a, b - 1, c - 2)$.
+H: The shifted numbers are any 3 different numbers from $1$ to $18$.
+S: The map $(a, b, c) \mapsto (a, b-1, c-2)$ turns "no two consecutive" into "all different".
+S: The new values lie in $1..18$: $\binom{18}{3} = 816$.
+I: A clever shift turns a constrained count into a free choice.
+E: 1140 | missed-case | $\binom{20}{3}$ ignores the "no two consecutive" rule.
+E: 680 | off-by-one | The top value becomes $20 - 2 = 18$, so it's $\binom{18}{3}$, not $\binom{17}{3}$.
+## c4c | COMB | 4 | 1430 | incexc | comp
+Q: Five letters go into five addressed envelopes, one each. In how many ways can this be done so that no letter is in its correct envelope?
+A: 44
+H: Is it easier to count arrangements where at least one letter is correct?
+H: Use inclusion–exclusion over the events "letter $i$ is in its own envelope".
+H: $5! - \binom51 4! + \binom52 3! - \binom53 2! + \binom54 1! - \binom55 0!$.
+S: $120 - 120 + 60 - 20 + 5 - 1 = 44$.
+I: "None of them" counts come from alternating sums over "these ones fixed".
+E: 76 | misread | $76 = 120 - 44$ counts arrangements with at least one letter correct.
+E: 45 | slip | Don't drop the last term: $-\binom55 0! = -1$.
+## a1a | ALG | 1 | 800 | sym |
+Q: Three consecutive integers add up to $72$. What is the largest of them?
+A: 25
+H: Which of the three numbers is easiest to name?
+H: Call them $m - 1$, $m$, $m + 1$.
+H: Their sum is $3m = 72$.
+S: $(m-1) + m + (m+1) = 3m = 72$, so $m = 24$.
+S: The largest is $25$.
+I: Center your variable; symmetric choices cancel terms.
+E: 24 | misread | 24 is the middle number; the question asks for the largest.
+## a1b | ALG | 1 | 830 | sym |
+Q: Compute $1 + 2 + 3 + \cdots + 100$.
+A: 5050
+H: Pair the first and last terms. What do you notice?
+H: Symmetry: $1 + 100 = 2 + 99 = \cdots$.
+H: There are 50 such pairs.
+S: Pair $k$ with $101 - k$: 50 pairs, each adding to 101.
+S: $50 \cdot 101 = 5050$.
+I: Write a sum forwards and backwards and add.
+E: 5000 | slip | Each pair adds to 101, not 100.
+E: 10100 | missed-case | 100 numbers make 50 pairs, not 100.
+## a1c | ALG | 1 | 870 | factor |
+Q: Compute $101^2 - 99^2$.
+A: 400
+H: Can you avoid squaring both numbers?
+H: Factor: $a^2 - b^2 = (a - b)(a + b)$.
+H: $(101 - 99)(101 + 99)$.
+S: $(101 - 99)(101 + 99) = 2 \cdot 200 = 400$.
+I: A difference of squares turns subtracting big squares into an easy product.
+E: 4 | wrong-tool | $(101 - 99)^2$ isn't $101^2 - 99^2$. Use $(a - b)(a + b)$.
+## a2a | ALG | 2 | 1000 | factor |
+Q: If $x + \frac{1}{x} = 5$, find $x^2 + \frac{1}{x^2}$.
+A: 23
+H: Can you get $x^2 + \frac{1}{x^2}$ without finding $x$?
+H: Square both sides: $\left(x + \frac1x\right)^2 = x^2 + 2 + \frac{1}{x^2}$.
+H: $25 = x^2 + \frac{1}{x^2} + 2$.
+S: Squaring: $x^2 + 2 + \frac{1}{x^2} = 25$.
+S: So $x^2 + \frac{1}{x^2} = 23$.
+I: Express the target in terms of the symmetric quantity you're given.
+E: 25 | missed-case | Squaring adds a cross term $2 \cdot x \cdot \frac1x = 2$.
+E: 27 | slip | Subtract the cross term 2; don't add it.
+## a2b | ALG | 2 | 1020 | sym |
+Q: Compute $2026^2 - 2025 \cdot 2027$.
+A: 1
+H: Call the middle number $n = 2026$. Rewrite the other two.
+H: Substitute: $2025 = n - 1$ and $2027 = n + 1$.
+H: $n^2 - (n - 1)(n + 1)$.
+S: $(n - 1)(n + 1) = n^2 - 1$.
+S: $n^2 - (n^2 - 1) = 1$.
+I: Replace a specific number with a letter and the structure becomes obvious.
+## a2c | ALG | 2 | 1060 | factor |
+Q: Find the positive integer $n$ with $n^2 + 2n = 99$.
+A: 9
+H: The left side is almost a perfect square. Which one?
+H: Complete the square: $n^2 + 2n + 1 = (n + 1)^2$.
+H: $(n + 1)^2 = 100$.
+S: Add 1 to both sides: $(n + 1)^2 = 100$, so $n + 1 = 10$ (positive).
+S: $n = 9$.
+I: Completing the square turns a quadratic into "something squared = a number".
+E: 10 | misread | $10$ is $n + 1$.
+## a3a | ALG | 3 | 1200 | vieta |
+Q: The roots of $x^2 - 7x + 3 = 0$ are $r$ and $s$. Find $r^2 + s^2$.
+A: 43
+H: Can you find $r^2 + s^2$ without the quadratic formula?
+H: Vieta: $r + s = 7$ and $rs = 3$.
+H: $r^2 + s^2 = (r + s)^2 - 2rs$.
+S: $r + s = 7$ and $rs = 3$.
+S: $r^2 + s^2 = 49 - 6 = 43$.
+I: Symmetric expressions in the roots come straight from the coefficients.
+E: 46 | slip | Subtract $2rs = 6$, not $rs = 3$.
+E: 55 | slip | $(r + s)^2 - 2rs$: subtract, don't add.
+## a3b | ALG | 3 | 1230 | tele | small
+Q: Write $\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{99 \cdot 100}$ as $\frac{m}{n}$ in lowest terms. Find $m + n$.
+A: 199
+H: Compute the first two or three partial sums. Do you see a pattern?
+H: Telescoping: $\frac{1}{k(k+1)} = \frac1k - \frac{1}{k+1}$.
+H: Almost everything cancels, leaving $1 - \frac{1}{100}$.
+S: Each term splits as $\frac1k - \frac{1}{k+1}$.
+S: The sum is $1 - \frac{1}{100} = \frac{99}{100}$.
+S: $m + n = 199$.
+I: Split terms into differences so that neighbours cancel.
+E: 201 | off-by-one | The last term is $\frac{1}{99} - \frac{1}{100}$, so the sum is $1 - \frac{1}{100}$.
+## a3c | ALG | 3 | 1260 | factor | vieta
+Q: Real numbers $x$ and $y$ satisfy $x + y = 10$ and $xy = 21$. Find $x^3 + y^3$.
+A: 370
+H: You don't need $x$ and $y$ themselves. Which identity links $x^3 + y^3$ to $x + y$ and $xy$?
+H: $x^3 + y^3 = (x + y)^3 - 3xy(x + y)$.
+H: $1000 - 3 \cdot 21 \cdot 10$.
+S: $(x + y)^3 = x^3 + y^3 + 3xy(x + y)$.
+S: $x^3 + y^3 = 1000 - 630 = 370$.
+I: Rewrite symmetric expressions using $x + y$ and $xy$.
+E: 1000 | missed-case | $(x + y)^3$ includes the cross terms $3xy(x + y)$.
+## a4a | ALG | 4 | 1380 | amgm | small
+Q: Find the smallest value of $x + \frac{16}{x}$ for $x \gt 0$.
+A: 8
+H: Try $x = 1, 2, 4, 8$. Where does the value seem smallest?
+H: AM–GM: $\frac{a + b}{2} \ge \sqrt{ab}$ for $a, b \ge 0$.
+H: With $a = x$ and $b = \frac{16}{x}$, the product $ab = 16$ is constant.
+S: $x + \frac{16}{x} \ge 2\sqrt{16} = 8$.
+S: Equality when $x = \frac{16}{x}$, that is $x = 4$. The minimum is $8$.
+I: When a product is constant, AM–GM bounds the sum.
+E: 4 | misread | $x = 4$ is where the minimum happens; the value is $4 + 4 = 8$.
+E: 17 | wrong-tool | $x = 1$ isn't optimal; balance the two terms.
+## a4b | ALG | 4 | 1420 | vieta |
+Q: The polynomial $x^3 - 6x^2 + 11x - 6$ has roots $a, b, c$. Find $(a + 1)(b + 1)(c + 1)$.
+A: 24
+H: Expanding $(a+1)(b+1)(c+1)$ gives which symmetric sums?
+H: Or write $P(x) = (x - a)(x - b)(x - c)$ and evaluate $P$ somewhere clever.
+H: $P(-1) = (-1 - a)(-1 - b)(-1 - c) = -(a+1)(b+1)(c+1)$.
+S: $P(-1) = -1 - 6 - 11 - 6 = -24$.
+S: So $(a + 1)(b + 1)(c + 1) = 24$.
+I: A product over all the roots is a value of the polynomial.
+## a4c | ALG | 4 | 1460 | sym |
+Q: A function satisfies $f(x) + 2f(1 - x) = 3x$ for every real $x$. Find $f(-4)$.
+A: 14
+H: The equation links $f(x)$ and $f(1 - x)$. What if you replace $x$ by $1 - x$?
+H: Substituting $x \to 1 - x$ gives a second equation in the same two unknowns.
+H: Solve $f(x) + 2f(1-x) = 3x$ together with $f(1-x) + 2f(x) = 3 - 3x$.
+S: Twice the second equation minus the first: $3f(x) = 6 - 9x$.
+S: $f(x) = 2 - 3x$, so $f(-4) = 14$.
+I: Swap-substitutions create a system; solve it like linear equations.
+E: 12 | slip | Check: $f(x) = 2 - 3x$, so $f(-4) = 2 + 12$.
+## g1a | GEOM | 1 | 800 | angle |
+Q: Two angles of a triangle measure $47^\circ$ and $68^\circ$. How many degrees is the third angle?
+A: 65
+H: What do the angles of every triangle add up to?
+H: The angle sum is $180^\circ$.
+H: $180 - 47 - 68$.
+S: $180 - 47 - 68 = 65$.
+I: Angle facts (triangle $180^\circ$, straight line $180^\circ$, around a point $360^\circ$) unlock most angle chases.
+E: 245 | wrong-tool | $360^\circ$ is around a point. A triangle's angles add to $180^\circ$.
+## g1b | GEOM | 1 | 830 | pyth |
+Q: A right triangle has legs $9$ and $12$. How long is the hypotenuse?
+A: 15
+H: Do these numbers share a factor?
+H: Pythagoras: $c^2 = a^2 + b^2$.
+H: $9^2 + 12^2 = 81 + 144$.
+S: $c^2 = 81 + 144 = 225$, so $c = 15$.
+S: It's a 3-4-5 triangle scaled by 3.
+I: Spot scaled triples: 3-4-5, 5-12-13, 8-15-17.
+E: 21 | wrong-tool | Side lengths don't add; their squares do.
+## g1c | GEOM | 1 | 870 | angle |
+Q: What is the sum of the interior angles of a hexagon, in degrees?
+A: 720
+H: Can you cut a hexagon into shapes whose angles you know?
+H: Diagonals from one vertex split it into triangles.
+H: A hexagon splits into 4 triangles.
+S: From one vertex, 3 diagonals make 4 triangles.
+S: $4 \cdot 180 = 720$.
+I: An $n$-gon has angle sum $(n - 2) \cdot 180^\circ$.
+E: 1080 | wrong-tool | Six triangles from the center include the $360^\circ$ around the center; subtract it.
+E: 360 | misread | $360^\circ$ is the sum of the exterior angles.
+## g2a | GEOM | 2 | 1020 | area | pyth
+Q: A right triangle has legs $6$ and $8$. Let $h$ be the altitude to the hypotenuse. Find $5h$.
+A: 24
+H: Which quantity can you compute in two different ways?
+H: Area two ways: $\frac12 \cdot 6 \cdot 8 = \frac12 \cdot 10 \cdot h$.
+H: The hypotenuse is $10$.
+S: Using the legs, the area is $24$.
+S: Also the area is $\frac12 \cdot 10 \cdot h = 5h$, so $5h = 24$.
+I: Compute one area in two ways to find a hidden length.
+E: 48 | slip | The area is half of $6 \cdot 8$.
+## g2b | GEOM | 2 | 1000 | angle |
+Q: Each interior angle of a regular polygon is $156^\circ$. How many sides does it have?
+A: 15
+H: Exterior angles are easier here. Why?
+H: The exterior angles of any convex polygon add up to $360^\circ$.
+H: Each exterior angle is $180 - 156 = 24$ degrees.
+S: Each exterior angle is $24^\circ$.
+S: $360 / 24 = 15$ sides.
+I: For regular polygons, think exterior angles: $n = 360 / \text{exterior angle}$.
+E: 24 | misread | $24^\circ$ is the exterior angle; the number of sides is $360 / 24$.
+## g2c | GEOM | 2 | 1050 | similar |
+Q: A person $6$ ft tall casts a $4$ ft shadow. At the same moment a tree casts a $30$ ft shadow. How tall is the tree, in feet?
+A: 45
+H: The sun's rays hit both at the same angle. What does that make the two triangles?
+H: Similar triangles: matching sides are in proportion.
+H: $\frac{h}{30} = \frac{6}{4}$.
+S: $h = 30 \cdot \frac{6}{4} = 45$.
+I: Equal angles give similar triangles, and similar triangles give ratios.
+E: 20 | wrong-tool | The ratio is upside down: height over shadow is $6/4$, not $4/6$.
+## g3a | GEOM | 3 | 1220 | pyth | area
+Q: Triangle $ABC$ has $AB = 13$, $BC = 14$, $CA = 15$. Find its area.
+A: 84
+H: Drop the altitude to the side of length 14. What unknowns appear?
+H: The two right triangles share the altitude $h$: $13^2 - x^2 = 15^2 - (14 - x)^2$.
+H: Solving gives $x = 5$, so $h = 12$.
+S: $169 - x^2 = 225 - (14 - x)^2$ gives $x = 5$, so $h = \sqrt{169 - 25} = 12$.
+S: Area $= \frac12 \cdot 14 \cdot 12 = 84$.
+I: An altitude splits a triangle into two right triangles that share a side.
+E: 168 | slip | The area is half of base times height.
+## g3b | GEOM | 3 | 1250 | area |
+Q: A circle is inscribed in a right triangle with legs $5$ and $12$. Find its radius.
+A: 2
+H: Join the circle's center to the three vertices. What shapes do you get?
+H: Area two ways: area $= r \cdot s$, where $s$ is the semiperimeter.
+H: The area is $30$ and $s = 15$.
+S: The hypotenuse is $13$; the area is $\frac12 \cdot 5 \cdot 12 = 30$ and $s = 15$.
+S: $30 = 15r$, so $r = 2$.
+I: The incenter splits a triangle into three triangles of height $r$.
+E: 1 | slip | Use the semiperimeter (15), not the perimeter (30).
+## g3c | GEOM | 3 | 1180 | angle |
+Q: Points $A$, $B$, $C$ lie on a circle. The arc $AB$ that does not contain $C$ measures $140^\circ$. Find $\angle ACB$ in degrees.
+A: 70
+H: How is an angle at the circle related to the arc it cuts off?
+H: Inscribed angle theorem: an inscribed angle is half its arc.
+H: $140 / 2$.
+S: $\angle ACB = \frac12 \cdot 140 = 70$.
+I: An angle on the circle is half the central angle on the same arc.
+E: 140 | wrong-tool | That's the central angle; the inscribed angle is half of it.
+E: 110 | misread | Use the arc not containing $C$: $140^\circ$, not $220^\circ$.
+## g4a | GEOM | 4 | 1400 | power | similar
+Q: Chords $AB$ and $CD$ of a circle cross at a point $P$ inside the circle. $AP = 4$, $PB = 9$ and $CP = 3$. Find $PD$.
+A: 12
+H: Which triangles formed by the chords look alike?
+H: Power of a point: $AP \cdot PB = CP \cdot PD$.
+H: $4 \cdot 9 = 3 \cdot PD$.
+S: Triangles $APC$ and $DPB$ are similar, which gives $AP \cdot PB = CP \cdot PD$.
+S: $36 = 3 \cdot PD$, so $PD = 12$.
+I: Through a point, the products of chord segments are equal.
+## g4b | GEOM | 4 | 1430 | power |
+Q: From a point $P$ outside a circle, a tangent touches the circle at $T$ with $PT = 12$. A line through $P$ meets the circle at $A$ and $B$, with $PA = 8$ and $A$ between $P$ and $B$. Find $AB$.
+A: 10
+H: A tangent is a limiting case of a secant. Which product stays the same?
+H: Power of a point: $PT^2 = PA \cdot PB$.
+H: $144 = 8 \cdot PB$.
+S: $PB = 144 / 8 = 18$.
+S: $AB = PB - PA = 10$.
+I: The tangent squared equals the product of the secant segments from the same point.
+E: 18 | misread | $18$ is $PB$; subtract $PA$.
+## g4c | GEOM | 4 | 1460 | area | similar
+Q: In triangle $ABC$, $AB = 10$, $AC = 15$ and $BC = 20$. The bisector of angle $A$ meets $BC$ at $D$. Find $BD$.
+A: 8
+H: Triangles $ABD$ and $ACD$ share the height from $A$. Compare their areas another way.
+H: Both have the same angle at $A$, so their areas are in the ratio $AB : AC$.
+H: Angle bisector theorem: $BD : DC = AB : AC = 2 : 3$.
+S: $BD : DC = 10 : 15 = 2 : 3$.
+S: $BD = \frac{2}{5} \cdot 20 = 8$.
+I: Same height means the area ratio is the base ratio.
+E: 12 | misread | $12$ is $DC$; $BD$ is next to the shorter side $AB$.
