@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { H, PB } from './content/index.ts';
 import { today } from './lib/dates.ts';
 import {
-  applyTag, buildSession, finishSession, getH, gradeFirst, makeRun, newPlacement, pickFree, placementNext, setLevel, weakest,
+  applyTag, buildSession, finishSession, refreshDrills, DRILL_VERSION, getH, gradeFirst, makeRun, newPlacement, pickFree, placementNext, setLevel, weakest,
 } from './lib/engine.ts';
 import { getState, update, useAppState } from './lib/store.ts';
 import type { Domain, ErrorTag, ItemKind, Run, Tier } from './lib/types.ts';
@@ -52,6 +52,7 @@ export default function App() {
 
   /* ---------- session flow ---------- */
   const openItem = (): void => {
+    if (getState().session?.dv !== DRILL_VERSION) update(refreshDrills);
     const s = getState().session!;
     if (s.i >= s.items.length) { update(finishSession); return go('done'); }
     const it = s.items[s.i];

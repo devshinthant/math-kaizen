@@ -61,7 +61,8 @@ export type SessionItem =
   | { k: 'review' | 'core' | 'stretch'; id: string }
   | { k: 'concept'; h: string };
 export interface ItemResult { k: ItemKind; ok?: boolean | null; h?: number; dl?: number; d?: Domain }
-export interface Session { date: string; items: SessionItem[]; i: number; res: (ItemResult | null)[]; cd: Domain; done: boolean }
+/** dv: drill format version; sessions saved before drills had diagrams have none. */
+export interface Session { date: string; items: SessionItem[]; i: number; res: (ItemResult | null)[]; cd: Domain; done: boolean; dv?: number }
 
 export interface Placement { i: number; tier: Record<Domain, Tier>; best: Partial<Record<Domain, Tier>>; used: string[]; done?: boolean }
 

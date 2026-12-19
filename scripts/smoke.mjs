@@ -24,6 +24,15 @@ try {
   }
   if (!drillFigs) fail('no drill produced a figure');
 
+  // A session saved before drills had diagrams regenerates only its unstarted warm-ups.
+  {
+    const st = E.freshState(); E.setLevel(st, 2); E.buildSession(st);
+    const s = st.session; delete s.dv; s.i = 1;
+    s.items[0].p.statement = 'OLD'; s.items[1].p.statement = 'OLD';
+    E.refreshDrills(st);
+    if (s.items[0].p.statement !== 'OLD' || s.items[1].p.statement === 'OLD' || s.dv !== E.DRILL_VERSION) fail('refreshDrills');
+  }
+
   // Placement: answer correctly up to tier 3, wrong above.
   let S = E.freshState();
   S.place = E.newPlacement();

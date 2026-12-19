@@ -93,8 +93,19 @@ export function buildSession(d: UserState) {
   const sd = DOMAINS[(DOMAINS.indexOf(cd) + 1) % 4];
   const st = pick(d, { d: sd, maxT: Math.min(4, effTier(d, sd) + 1), target: d.dom[sd].r + 200, ex }) ?? pick(d, { maxT: 4, target: d.dom[sd].r + 200, ex })!;
   items.push({ k: 'stretch', id: st.id! });
-  d.session = { date: t, items, i: 0, res: [], cd, done: false };
+  d.session = { date: t, items, i: 0, res: [], cd, done: false, dv: DRILL_VERSION };
   d.lastCoreD = cd;
+}
+
+/** Bump when generated drills gain new fields, so saved sessions regenerate their unstarted drills. */
+export const DRILL_VERSION = 2;
+
+/** Regenerates warm-ups not yet started in a session saved by an older version (same area and tier). */
+export function refreshDrills(d: UserState) {
+  const s = d.session;
+  if (!s || s.dv === DRILL_VERSION) return;
+  s.items.forEach((it, j) => { if (j >= s.i && it.k === 'drill') it.p = makeDrill(it.p.domain, it.p.tier); });
+  s.dv = DRILL_VERSION;
 }
 
 export function finishSession(d: UserState) {
