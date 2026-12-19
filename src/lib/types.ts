@@ -21,6 +21,7 @@ export interface Heuristic {
   explanation: string[];    // paragraphs
   fig?: string;             // figure id shown with the explanation
   example: { q: string; fig?: string; steps: string[] };
+  check: { q: string; answer: number; why: string };   // 'your turn' question after the example
   pitfall: string;
   cues: string[];
 }

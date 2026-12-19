@@ -25,6 +25,10 @@ export function parseHeuristics(txt: string): Heuristic[] {
     explanation: L.X ?? [],
     fig: L.F?.[0],
     example: { q: (L.W ?? []).join(' '), fig: L.G?.[0], steps: L.V ?? [] },
+    check: (() => {
+      const [a, ...why] = (L.Z?.[0] ?? '').split('|');
+      return { q: L.Y?.[0] ?? '', answer: a?.trim() ? +a : NaN, why: why.join('|').trim() };
+    })(),
     pitfall: L.T?.[0] ?? '',
     cues: L.C ?? [],
   }));
@@ -64,8 +68,9 @@ export function validate(hs: Heuristic[], ps: Problem[], figs: Record<string, un
     if (![1, 2, 3, 4].includes(h.minTier)) out.push(`idea ${h.id}: tier must be 1-4`);
     if (!h.summary || !h.explanation.length || h.cues.length === 0) out.push(`idea ${h.id}: needs U, X and at least one C`);
     if (!h.example.q || h.example.steps.length < 2 || !h.pitfall) out.push(`idea ${h.id}: needs W, at least two V and T`);
+    if (!h.check.q || !Number.isInteger(h.check.answer) || h.check.answer < 0 || !h.check.why) out.push(`idea ${h.id}: needs Y and Z (non-negative integer answer | solution)`);
     fig(`idea ${h.id}`, h.fig); fig(`idea ${h.id}`, h.example.fig);
-    if (/[<>]/.test(h.example.q + h.example.steps.join('') + h.explanation.join(''))) out.push(`idea ${h.id}: use \\lt / \\gt instead of < >`);
+    if (/[<>]/.test(h.example.q + h.example.steps.join('') + h.explanation.join('') + h.check.q + h.check.why)) out.push(`idea ${h.id}: use \\lt / \\gt instead of < >`);
   }
   const pid = new Set<string>();
   for (const p of ps) {

@@ -3,6 +3,7 @@ import { H } from '../content/index.ts';
 import { hintLabels, PLACEMENT_ITEMS, shownStreak } from '../lib/engine.ts';
 import { DOMAIN_NAME, ERROR_NAME, TIER_NAME, type Domain, type ErrorTag, type Run, type UserState } from '../lib/types.ts';
 import { Figure } from '../components/Figure.tsx';
+import { Scratch } from '../components/Scratch.tsx';
 import { Tex } from '../components/Tex.tsx';
 import { Mark, Segments, TopBar } from '../components/ui.tsx';
 import { ITEM_LABEL } from './Today.tsx';
@@ -51,6 +52,7 @@ export function RunScreen({ S, run, a }: { S: UserState; run: Run; a: RunActions
         <div className="q"><Tex>{p.statement}</Tex></div>
         <Figure id={p.fig} src={p.figSrc} />
       </article>
+      {run.mode !== 'place' && <Scratch />}
 
       {run.hints > 0 && (
         <ol className="hints">

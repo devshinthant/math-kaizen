@@ -44,24 +44,24 @@ dot A
 
 ## g2a
 pt A 0 0 sw
-pt B 8 0
-pt C 0 6
-pt H 2.88 3.84 ne
+pt B 20 0
+pt C 0 15
+pt H 7.2 9.6 ne
 poly A B C
 right B A C
 seg A H dash hl
 right A H B
-len A B 8
-len A C 6
+len A B 20
+len A C 15
 len A H h hl flip
 
 ## g2c
 pt A 0 0 -
-pt B 0 6 -
-pt C 4 0 -
-pt D 8 0 -
-pt E 8 18 -
-pt F 20 0 -
+pt B 0 2.4 -
+pt C 1.6 0 -
+pt D 4 0 -
+pt E 4 18 -
+pt F 16 0 -
 seg A B
 seg D E
 seg A F
@@ -265,9 +265,9 @@ len B E h hl flip
 ## les-similar
 pt B 0 0
 pt C 10 0
-pt A 4 7.5
-pt D 1.6 3 w
-pt E 7.6 3 e
+pt A 3 4
+pt D 1.2 1.6 w
+pt E 7.2 1.6 e
 poly A B C
 seg D E hl
 ang A D E hl
@@ -611,3 +611,65 @@ dot B
 dot C
 dot D
 dot E
+
+## g2d
+pt A 0 0 -
+pt B 21 0 -
+pt C 21 20 -
+pt D 0 20 -
+poly A B C D
+seg A C dash hl
+right B A D
+len A B 21
+len A D 20
+len A C ? hl flip
+
+## g3d
+pt A -4 0 sw
+pt B 9 0 se
+pt C 0 6 n
+pt D 0 0 s
+poly A B C
+seg C D dash hl
+right A C B
+right C D B
+len A D 4
+len D B 9
+len C D ? hl
+
+## g4d
+pt B 0 0
+pt C 14 0
+pt A 5 12
+pt I 6 4 -
+poly A B C
+circ I 4
+len A B 13
+len B C 14
+len C A 15
+
+## g4d-s
+pt B 0 0
+pt C 14 0
+pt A 5 12
+pt I 6 4 e
+pt T 6 0 -
+pt D 5 0 -
+poly A B C
+circ I 4
+seg A D dash
+seg I T hl
+dot I
+len I T r hl flip
+len A D 12 flip
+
+## g2b-s
+pt Z -3.65 1.63 -
+pt A 0 0 -
+pt B 4 0 s
+pt C 7.65 1.63 -
+pt E 7 0 -
+path Z A B C
+seg B E dash
+ang A B C 156°
+ang E B C 24° hl

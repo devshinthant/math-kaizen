@@ -2,7 +2,7 @@
 
 A mobile-first PWA for daily olympiad-style math training: 3 timed warm-ups, 1 new idea, 1 core problem, 1 stretch problem, about 15 minutes a day.
 
-The **Learn** tab teaches every idea as a short lesson: the intuition, a worked example revealed one step at a time, a common pitfall, then practice. Any problem's full solution is one tap away ("I'm stuck"), and problems you've met keep their solutions under Progress → Recent problems.
+The **Learn** tab teaches every idea as a short lesson: the intuition, a worked example revealed one step at a time, a "your turn" question, a common pitfall, then practice. Every problem has finger-drawn scratch paper. Any problem's full solution is one tap away ("I'm stuck"), and problems you've met keep their solutions under Progress → Recent problems.
 
 Stack: React 19 + TypeScript + Vite 8 + vite-plugin-pwa (Workbox). Progress is stored on the device (localStorage).
 

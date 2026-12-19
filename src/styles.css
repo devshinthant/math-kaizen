@@ -146,3 +146,11 @@ textarea{width:100%;min-height:80px;padding:10px;margin:8px 0}
 .fig text.hl{fill:var(--acc);stroke:none;font-weight:700}
 .fig text.pl{font-style:italic;font-weight:600}
 @media (prefers-reduced-motion:reduce){.wsteps li:last-child{animation:none}}
+
+/* scratch paper */
+.scratch{margin-top:10px;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.scratch-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.scratch-bar span{margin-right:auto;padding-left:4px}
+.scratch-bar .chip{min-height:36px;padding:4px 12px;font-size:14px}
+.scratch-bar .chip:disabled{opacity:.4}
+.scratch canvas{display:block;width:100%;height:min(46vh,340px);touch-action:none;color:var(--ink);background:var(--bg);cursor:crosshair}

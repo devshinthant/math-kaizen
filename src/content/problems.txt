@@ -31,8 +31,8 @@ E: 10 | missed-case | Listing missed some. Count with the prime factorization in
 G: nt1c-s
 Q: What is the units digit of $3^{2026}$?
 A: 9
-H: Write down the units digits of $3^1, 3^2, 3^3, 3^4, 3^5$. Notice anything?
-H: Try small cases until the pattern repeats.
+H: Huge exponents usually hide a pattern. What happens for small powers?
+H: Try small cases: write down the units digits of $3^1, 3^2, \dots, 3^5$.
 H: The units digits cycle $3, 9, 7, 1$ with period 4. Where does $2026$ land in that cycle?
 S: Units digits of powers of 3: $3, 9, 7, 1, 3, 9, \dots$ (period 4).
 S: $2026 = 4 \cdot 506 + 2$, so the units digit matches $3^2 = 9$.
@@ -94,8 +94,9 @@ E: 10 | slip | That's $7^2$; you need $7^4 = (7^2)^2$.
 Q: What is $\gcd(2^{40} - 1,\ 2^{24} - 1)$?
 A: 255
 H: Try a smaller version: what is $\gcd(2^4 - 1, 2^6 - 1)$?
-H: Euclid works on the exponents: $\gcd(2^a - 1, 2^b - 1) = 2^{\gcd(a,b)} - 1$.
-H: $\gcd(40, 24) = 8$.
+H: Euclid: subtract a multiple. Simplify $(2^{40} - 1) - 2^{16}(2^{24} - 1)$.
+H: So the gcd equals $\gcd(2^{24} - 1, 2^{16} - 1)$. Repeat. What happens to the exponents?
+H: The exponents run Euclid: $\gcd(40, 24) = 8$.
 S: $2^{40} - 1 - 2^{16}(2^{24} - 1) = 2^{16} - 1$, so the gcd equals $\gcd(2^{24} - 1, 2^{16} - 1)$.
 S: The exponents follow Euclid: $(40, 24) \to (24, 16) \to (16, 8) \to (8, 0)$.
 S: The gcd is $2^8 - 1 = 255$.
@@ -108,7 +109,7 @@ A: 9
 H: Clear the denominators. What equation do you get?
 H: $xy - 6x - 6y = 0$. Add something to both sides so it factors.
 H: $(x - 6)(y - 6) = 36$. Count the factor pairs.
-S: Clearing denominators: $xy - 6x - 6y = 0$, so $(x - 6)(y - 6) = 36$.
+S: Multiply by $6xy$: $6y + 6x = xy$. Add 36 to both sides: $xy - 6x - 6y + 36 = 36$, that is $(x - 6)(y - 6) = 36$.
 S: If both factors were negative, both would be at most 5 in size, and their product couldn't be 36.
 S: So $x - 6$ is a positive divisor of 36: 9 choices, each giving one ordered pair.
 I: Simon's trick: $xy + ax + by$ factors after adding $ab$.
@@ -258,7 +259,7 @@ A: 144
 H: Solve it for $\{1\}$, $\{1,2\}$, $\{1,2,3\}$ first. Do the answers look familiar?
 H: Find a recursion: does the subset contain $n$ or not?
 H: If $n$ is in, then $n - 1$ is out: $a_n = a_{n-1} + a_{n-2}$.
-S: Let $a_n$ count such subsets of $\{1..n\}$. Without $n$: $a_{n-1}$. With $n$: $a_{n-2}$.
+S: Let $a_n$ count such subsets of $\{1, \dots, n\}$. Without $n$: any valid subset of $\{1, \dots, n-1\}$, so $a_{n-1}$. With $n$: then $n - 1$ is out, and the rest is any valid subset of $\{1, \dots, n-2\}$, so $a_{n-2}$.
 S: $a_1 = 2$, $a_2 = 3$, then $5, 8, 13, 21, 34, 55, 89, 144$.
 S: $a_{10} = 144$.
 I: Split on the last element to get a recursion.
@@ -446,16 +447,20 @@ E: 1080 | wrong-tool | Six triangles from the center include the $360^\circ$ aro
 E: 360 | misread | $360^\circ$ is the sum of the exterior angles.
 ## g2a | GEOM | 2 | 1020 | area | pyth
 F: g2a
-Q: A right triangle has legs $6$ and $8$. Let $h$ be the altitude to the hypotenuse. Find $5h$.
-A: 24
+Q: A right triangle has legs $15$ and $20$. Find the altitude to the hypotenuse.
+A: 12
 H: Which quantity can you compute in two different ways?
-H: Area two ways: $\frac12 \cdot 6 \cdot 8 = \frac12 \cdot 10 \cdot h$.
-H: The hypotenuse is $10$.
-S: Using the legs, the area is $24$.
-S: Also the area is $\frac12 \cdot 10 \cdot h = 5h$, so $5h = 24$.
+H: Area two ways: once with the legs, once with the hypotenuse as the base.
+H: The hypotenuse is $25$ (a 3-4-5 triangle scaled by 5), and the area is $\frac12 \cdot 15 \cdot 20 = 150$.
+S: The hypotenuse is $\sqrt{15^2 + 20^2} = 25$.
+S: Using the legs, the area is $\frac12 \cdot 15 \cdot 20 = 150$.
+S: Using the hypotenuse as the base, the area is $\frac12 \cdot 25 \cdot h$. So $\frac{25h}{2} = 150$ and $h = 12$.
 I: Compute one area in two ways to find a hidden length.
-E: 48 | slip | The area is half of $6 \cdot 8$.
+E: 24 | slip | The area is half of $15 \cdot 20$, so $25h = 300$, not $600$.
+E: 25 | misread | $25$ is the hypotenuse; the question asks for the altitude to it.
+
 ## g2b | GEOM | 2 | 1000 | angle |
+G: g2b-s
 Q: Each interior angle of a regular polygon is $156^\circ$. How many sides does it have?
 A: 15
 H: Exterior angles are easier here. Why?
@@ -483,7 +488,8 @@ A: 84
 H: Drop the altitude to the side of length 14. What unknowns appear?
 H: The two right triangles share the altitude $h$: $13^2 - x^2 = 15^2 - (14 - x)^2$.
 H: Solving gives $x = 5$, so $h = 12$.
-S: $169 - x^2 = 225 - (14 - x)^2$ gives $x = 5$, so $h = \sqrt{169 - 25} = 12$.
+S: Let the foot split 14 into $x$ (next to $AB$) and $14 - x$. Then $h^2 = 13^2 - x^2 = 15^2 - (14 - x)^2$.
+S: Expand: $169 - x^2 = 225 - 196 + 28x - x^2$, so $169 = 29 + 28x$ and $x = 5$. Then $h = \sqrt{169 - 25} = 12$.
 S: Area $= \frac12 \cdot 14 \cdot 12 = 84$.
 I: An altitude splits a triangle into two right triangles that share a side.
 E: 168 | slip | The area is half of base times height.
@@ -495,7 +501,8 @@ A: 2
 H: Join the circle's center to the three vertices. What shapes do you get?
 H: Area two ways: area $= r \cdot s$, where $s$ is the semiperimeter.
 H: The area is $30$ and $s = 15$.
-S: The hypotenuse is $13$; the area is $\frac12 \cdot 5 \cdot 12 = 30$ and $s = 15$.
+S: The hypotenuse is $13$; the area is $\frac12 \cdot 5 \cdot 12 = 30$.
+S: Joining the center $I$ to the vertices makes three triangles of height $r$ with bases $5$, $12$, $13$: area $= \frac12 r(5 + 12 + 13) = 15r$.
 S: $30 = 15r$, so $r = 2$.
 I: The incenter splits a triangle into three triangles of height $r$.
 E: 1 | slip | Use the semiperimeter (15), not the perimeter (30).
@@ -518,7 +525,7 @@ A: 12
 H: Which triangles formed by the chords look alike?
 H: Power of a point: $AP \cdot PB = CP \cdot PD$.
 H: $4 \cdot 9 = 3 \cdot PD$.
-S: Triangles $APC$ and $DPB$ are similar, which gives $AP \cdot PB = CP \cdot PD$.
+S: $\angle BAC$ and $\angle BDC$ stand on the same arc $BC$, so they are equal, and the angles at $P$ are vertical angles. So triangles $APC$ and $DPB$ are similar: $\frac{AP}{DP} = \frac{CP}{BP}$, that is $AP \cdot PB = CP \cdot PD$.
 S: $36 = 3 \cdot PD$, so $PD = 12$.
 I: Through a point, the products of chord segments are equal.
 ## g4b | GEOM | 4 | 1430 | power |
@@ -537,9 +544,195 @@ F: g4c
 Q: In triangle $ABC$, $AB = 10$, $AC = 15$ and $BC = 20$. The bisector of angle $A$ meets $BC$ at $D$. Find $BD$.
 A: 8
 H: Triangles $ABD$ and $ACD$ share the height from $A$. Compare their areas another way.
-H: Both have the same angle at $A$, so their areas are in the ratio $AB : AC$.
+H: $D$ is on the bisector, so it is equally far from $AB$ and $AC$. Using those distances as heights, the areas are in the ratio $AB : AC$.
 H: Angle bisector theorem: $BD : DC = AB : AC = 2 : 3$.
-S: $BD : DC = 10 : 15 = 2 : 3$.
+S: Same height from $A$: $[ABD] : [ACD] = BD : DC$. Equal distances from $D$ to the two sides: $[ABD] : [ACD] = AB : AC$.
+S: So $BD : DC = AB : AC = 10 : 15 = 2 : 3$.
 S: $BD = \frac{2}{5} \cdot 20 = 8$.
 I: Same height means the area ratio is the base ratio.
 E: 12 | misread | $12$ is $DC$; $BD$ is next to the shorter side $AB$.
+
+## nt1d | NT | 1 | 810 | primes | factor
+Q: What is the smallest prime factor of $391$?
+A: 17
+H: Try the small primes first. Which ones can you rule out quickly?
+H: Prime factorization: $391$ is odd, its digit sum is $13$, and it doesn't end in 0 or 5, so 2, 3 and 5 are out.
+H: Notice $391 = 400 - 9$. Is that a difference of squares?
+H: $400 - 9 = 20^2 - 3^2$.
+S: $391 = 20^2 - 3^2 = (20 - 3)(20 + 3) = 17 \cdot 23$.
+S: Check the smaller primes: 2, 3, 5, 7, 11 and 13 don't divide 391, so the smallest prime factor is $17$.
+I: A number close to a perfect square may be a difference of squares in disguise.
+E: 23 | misread | $23$ is the larger factor. The question asks for the smallest.
+
+## nt2d | NT | 2 | 1040 | mod | small
+Q: What is the remainder when $1! + 2! + 3! + \cdots + 100!$ is divided by $12$?
+A: 9
+H: Most of these terms are huge. Do they all matter?
+H: Reduce modulo 12: which factorials are already multiples of 12?
+H: From $4! = 24$ on, every factorial is a multiple of 12.
+S: For $n \ge 4$, $n!$ contains the factors $3$ and $4$, so $n! \equiv 0 \pmod{12}$.
+S: Only $1! + 2! + 3! = 1 + 2 + 6 = 9$ is left, so the remainder is $9$.
+I: Factorials quickly become divisible by any fixed number, so only the first few terms matter.
+E: 3 | missed-case | $3! = 6$ is not a multiple of 12. Only the terms from $4!$ on vanish.
+
+## nt3d | NT | 3 | 1230 | primes |
+Q: How many positive divisors of $10^6$ are perfect squares?
+A: 16
+H: What does a divisor of $10^6$ look like?
+H: Prime factorization: $10^6 = 2^6 \cdot 5^6$, so a divisor is $2^a \cdot 5^b$ with $0 \le a, b \le 6$.
+H: It is a perfect square exactly when $a$ and $b$ are both even.
+S: Every divisor is $2^a \cdot 5^b$ with $0 \le a, b \le 6$, and it is a square when $a$ and $b$ are even.
+S: $a \in \{0, 2, 4, 6\}$ and $b \in \{0, 2, 4, 6\}$: $4 \cdot 4 = 16$ square divisors.
+I: Count divisors with special properties by putting the condition on the exponents.
+E: 49 | misread | $49$ counts all divisors. Only those with even exponents are squares.
+E: 9 | off-by-one | Exponent $0$ is even too: $a$ can be $0, 2, 4, 6$.
+
+## nt4d | NT | 4 | 1410 | mod | small
+Q: How many positive integers $n \le 1000$ leave remainder $2$ when divided by $3$, remainder $3$ when divided by $5$, and remainder $2$ when divided by $7$?
+A: 10
+H: Two of the conditions look alike. Can you merge them?
+H: Work modulo $3 \cdot 5 \cdot 7 = 105$: the conditions pin down $n \bmod 105$.
+H: $n \equiv 2$ modulo 3 and modulo 7 means $n \equiv 2 \pmod{21}$. Test $2, 23, 44, \dots$ against the condition mod 5.
+H: $n \equiv 23 \pmod{105}$.
+S: Remainder 2 mod 3 and mod 7 means $n - 2$ is a multiple of 21: $n = 2, 23, 44, 65, 86, \dots$
+S: Of these, $23$ is the first with remainder 3 mod 5. So $n \equiv 23 \pmod{105}$.
+S: The values are $23, 128, \dots, 23 + 105 \cdot 9 = 968$: that is $10$ numbers.
+I: Remainder conditions for coprime moduli combine into one condition modulo the product.
+E: 9 | off-by-one | Count both ends: $k = 0, 1, \dots, 9$ in $23 + 105k$ gives 10 values.
+
+## c1d | COMB | 1 | 820 | case | divide
+Q: A club of $6$ people chooses a president, a secretary and a treasurer. Nobody can hold two jobs. In how many ways can this be done?
+A: 120
+H: Fill the jobs one at a time. How many choices for each?
+H: Count step by step and multiply.
+H: President: 6 choices, then secretary: 5, then treasurer: 4.
+S: $6 \cdot 5 \cdot 4 = 120$.
+I: When the positions are different, order matters: don't divide.
+E: 20 | wrong-tool | The jobs are different, so choosing Ann as president and Ben as secretary differs from the reverse. Don't divide by $3!$.
+E: 216 | misread | $6^3$ lets one person hold several jobs.
+
+## c2d | COMB | 2 | 1050 | case | bij
+Q: Six people stand in a line. Two of them, Ann and Ben, insist on standing next to each other. How many orders are possible?
+A: 240
+H: What if you treated Ann and Ben as a single unit?
+H: Glue Ann and Ben into one block, count, then fix the inside of the block.
+H: With the block, there are 5 units to line up.
+S: Glue Ann and Ben into one block: 5 units in a row give $5! = 120$ orders.
+S: Inside the block they can stand as Ann–Ben or Ben–Ann: $120 \cdot 2 = 240$.
+I: "Must be together" means glue them into one unit, then count the arrangements inside it.
+E: 120 | missed-case | Ann and Ben can stand in either order inside the block: multiply by 2.
+
+## c3d | COMB | 3 | 1240 | pigeon | mod
+Q: What is the smallest number of integers you must choose to be sure that two of them differ by a multiple of $7$?
+A: 8
+H: When do two integers differ by a multiple of 7?
+H: Pigeonhole: use the remainders mod 7 as boxes.
+H: Two numbers with the same remainder differ by a multiple of 7. How many remainders are there?
+S: Two integers differ by a multiple of 7 exactly when they leave the same remainder mod 7.
+S: $0, 1, \dots, 6$ has 7 numbers with different remainders, so 7 is not enough. With 8 numbers and 7 remainders, two must share one. The answer is $8$.
+I: Remainders make natural pigeonhole boxes.
+E: 7 | off-by-one | Seven numbers can all have different remainders, like $0, 1, \dots, 6$.
+
+## c4d | COMB | 4 | 1430 | recur | small
+Q: You climb a staircase of $10$ steps, taking $1$, $2$ or $3$ steps at a time. In how many ways can you reach the top?
+A: 274
+H: Think about your very last move.
+H: Find a recursion: the last move was 1, 2 or 3 steps.
+H: $a_n = a_{n-1} + a_{n-2} + a_{n-3}$, with $a_0 = 1$, $a_1 = 1$, $a_2 = 2$.
+S: The last move starts from step $n - 1$, $n - 2$ or $n - 3$, so $a_n = a_{n-1} + a_{n-2} + a_{n-3}$, with $a_0 = 1$ (standing still), $a_1 = 1$, $a_2 = 2$.
+S: $a_3 = 4$, $a_4 = 7$, $a_5 = 13$, $a_6 = 24$, $a_7 = 44$, $a_8 = 81$, $a_9 = 149$, $a_{10} = 274$.
+I: Split on the last move; the recursion has one term per kind of move.
+E: 89 | wrong-tool | That's the 1-or-2-steps count. With 3-steps allowed, add a third term.
+
+## a1d | ALG | 1 | 820 | factor |
+Q: If $a + b = 7$ and $a - b = 3$, find $a^2 - b^2$.
+A: 21
+H: Is there a way to use both facts at once, without finding $a$ and $b$?
+H: Factor: $a^2 - b^2 = (a + b)(a - b)$.
+H: $7 \cdot 3$.
+S: $a^2 - b^2 = (a + b)(a - b) = 7 \cdot 3 = 21$.
+S: Check: $a = 5$, $b = 2$ and $25 - 4 = 21$.
+I: Factor first: the product often uses the given information directly.
+E: 49 | wrong-tool | $(a + b)^2 = 49$ is not $a^2 - b^2$.
+
+## a2d | ALG | 2 | 1060 | factor | sym
+Q: For how many integers $n$ (positive, negative or zero) is $\frac{n + 12}{n + 2}$ an integer?
+A: 8
+H: Can you split the fraction into a whole part and a simpler part?
+H: Rewrite: $\frac{n + 12}{n + 2} = 1 + \frac{10}{n + 2}$.
+H: So $n + 2$ must divide $10$. Don't forget negative divisors.
+S: $\frac{n + 12}{n + 2} = \frac{(n + 2) + 10}{n + 2} = 1 + \frac{10}{n + 2}$.
+S: This is an integer exactly when $n + 2$ divides 10: $n + 2 \in \{\pm 1, \pm 2, \pm 5, \pm 10\}$.
+S: That gives $8$ values of $n$.
+I: Pull out the whole part so only a constant is left on top.
+E: 4 | missed-case | Negative divisors count too: $n + 2 = -1, -2, -5, -10$ also work.
+
+## a3d | ALG | 3 | 1230 | tele | factor
+Q: Write $\left(1 - \frac{1}{2^2}\right)\left(1 - \frac{1}{3^2}\right)\cdots\left(1 - \frac{1}{10^2}\right)$ as a fraction $\frac{m}{n}$ in lowest terms. Find $m + n$.
+A: 31
+H: Can each factor be split into simpler pieces?
+H: Factor each term: $1 - \frac{1}{k^2} = \frac{(k - 1)(k + 1)}{k \cdot k}$.
+H: Write the product as $\frac{k-1}{k} \cdot \frac{k+1}{k}$ and telescope each part.
+H: $\frac12 \cdot \frac23 \cdots \frac{9}{10} = \frac{1}{10}$ and $\frac32 \cdot \frac43 \cdots \frac{11}{10} = \frac{11}{2}$.
+S: $1 - \frac{1}{k^2} = \frac{k-1}{k} \cdot \frac{k+1}{k}$.
+S: $\prod_{k=2}^{10} \frac{k-1}{k} = \frac{1}{10}$ and $\prod_{k=2}^{10} \frac{k+1}{k} = \frac{11}{2}$: everything in between cancels.
+S: The product is $\frac{11}{20}$, so $m + n = 31$.
+I: Telescoping works for products too: neighbours cancel by division.
+
+## a4d | ALG | 4 | 1440 | amgm |
+Q: Positive numbers $x$ and $y$ satisfy $xy = 8$. Find the smallest possible value of $x + 2y$.
+A: 8
+H: The product is fixed. Which two terms should you balance?
+H: AM–GM on the two terms $x$ and $2y$: their product is $2xy = 16$.
+H: $x + 2y \ge 2\sqrt{x \cdot 2y}$.
+S: AM–GM: $x + 2y \ge 2\sqrt{2xy} = 2\sqrt{16} = 8$.
+S: Equality needs $x = 2y$, so $2y^2 = 8$: $y = 2$, $x = 4$, and $4 + 4 = 8$.
+I: Apply AM–GM to the terms that appear in the sum, $x$ and $2y$, not to $x$ and $y$.
+
+## g1d | GEOM | 1 | 830 | angle |
+Q: In a triangle, one angle is twice another, and the third angle is $60^\circ$. What is the largest angle, in degrees?
+A: 80
+H: Give the unknown angles names.
+H: Angle sum: call them $x$ and $2x$; all three add to $180^\circ$.
+H: $x + 2x + 60 = 180$.
+S: $x + 2x + 60 = 180$, so $3x = 120$ and $x = 40$.
+S: The angles are $40^\circ$, $80^\circ$ and $60^\circ$. The largest is $80^\circ$.
+I: Name unknown angles with one letter and use the angle sum.
+E: 40 | misread | $40^\circ$ is the smallest angle; the largest is $2x = 80^\circ$.
+
+## g2d | GEOM | 2 | 1030 | pyth |
+F: g2d
+Q: A rectangle measures $20$ by $21$. How long is its diagonal?
+A: 29
+H: The diagonal cuts the rectangle into two triangles. What kind?
+H: Right triangles: use Pythagoras.
+H: $20^2 + 21^2 = 400 + 441$.
+S: $d^2 = 20^2 + 21^2 = 841 = 29^2$, so $d = 29$.
+I: 20-21-29 is a Pythagorean triple worth remembering.
+E: 41 | wrong-tool | Lengths don't add. Their squares do.
+
+## g3d | GEOM | 3 | 1240 | similar | pyth
+F: g3d
+Q: Triangle $ABC$ has a right angle at $C$. The altitude from $C$ meets $AB$ at $D$, with $AD = 4$ and $DB = 9$. Find $CD$.
+A: 6
+H: The altitude creates two smaller triangles. How do they compare with each other?
+H: Similar triangles: triangles $ACD$ and $CBD$ have the same angles.
+H: Matching sides: $\frac{AD}{CD} = \frac{CD}{DB}$.
+S: $\angle ACD = 90^\circ - \angle A = \angle B$, so triangles $ACD$ and $CBD$ are similar.
+S: $\frac{AD}{CD} = \frac{CD}{DB}$, so $CD^2 = 4 \cdot 9 = 36$ and $CD = 6$.
+I: The altitude to the hypotenuse is the geometric mean of the two pieces: $CD^2 = AD \cdot DB$.
+E: 36 | slip | $36$ is $CD^2$; take the square root.
+E: 13 | misread | $13$ is $AB$, not the altitude.
+
+## g4d | GEOM | 4 | 1450 | area | pyth
+F: g4d
+Q: A triangle has sides $13$, $14$ and $15$. Find the radius of its inscribed circle.
+A: 4
+H: How does the inscribed circle relate to the area?
+H: Area two ways: the area equals $r \cdot s$, where $s$ is the semiperimeter.
+H: Find the area first: the altitude to the side 14 is 12.
+S: The altitude to the side 14 splits it into 5 and 9 and has length 12 (5-12-13 and 9-12-15), so the area is $\frac12 \cdot 14 \cdot 12 = 84$.
+S: $s = \frac{13 + 14 + 15}{2} = 21$, and $84 = 21r$, so $r = 4$.
+G: g4d-s
+I: Area $= r \cdot s$ links the inradius to everything else.
+E: 2 | slip | Use the semiperimeter $21$, not the perimeter $42$.

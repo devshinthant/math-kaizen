@@ -68,6 +68,41 @@ export function ProblemRows({ S, list, onOpen, onTry }: { S: UserState; list: Pr
   );
 }
 
+/** One quick question right after the worked example: watch, then try one yourself. Doesn't affect ratings. */
+function YourTurn({ check }: { check: { q: string; answer: number; why: string } }) {
+  const [value, setValue] = useState('');
+  const [state, setState] = useState<'ask' | 'wrong' | 'right' | 'shown'>('ask');
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const v = value.trim().replace(/[,\s]/g, '');
+    if (!/^\d+$/.test(v)) return;
+    setState(+v === check.answer ? 'right' : 'wrong');
+  };
+  return (
+    <>
+      <h2>Your turn</h2>
+      <div className="card">
+        <div className="q"><Tex>{check.q}</Tex></div>
+        {(state === 'ask' || state === 'wrong') && (
+          <form className="ans" autoComplete="off" onSubmit={submit}>
+            <input inputMode="numeric" enterKeyHint="done" placeholder="Your answer" aria-label="Your answer"
+              value={value} onChange={e => { setValue(e.target.value); if (state === 'wrong') setState('ask'); }} />
+            <button className="btn">Check</button>
+          </form>
+        )}
+        {state === 'wrong' && <p className="msg">Not yet. Look at the worked example again, then try once more.</p>}
+        {(state === 'ask' || state === 'wrong') && <button className="link" onClick={() => setState('shown')}>Show the answer</button>}
+      </div>
+      {(state === 'right' || state === 'shown') && (
+        <section className={`fb ${state === 'right' ? 'ok' : 'bad'}`}>
+          <h3>{state === 'right' ? 'Correct' : `The answer is ${check.answer}`}</h3>
+          <p><Tex>{check.why}</Tex></p>
+        </section>
+      )}
+    </>
+  );
+}
+
 export interface LessonProps {
   S: UserState;
   id: string;
@@ -116,6 +151,7 @@ export function Lesson({ S, id, session, fromRun, onBack, onPractice, onOpen, on
         </>}
 
         {all && <>
+          <YourTurn key={id} check={h.check} />
           <h2>Watch out</h2>
           <p className="warnbox"><Tex>{h.pitfall}</Tex></p>
           <h2>When to reach for it</h2>

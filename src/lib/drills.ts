@@ -70,7 +70,7 @@ const GENS: Record<Domain, [Tier, Gen][]> = {
     [2, () => { const k = rand(3, 12);
       return { heuristic: 'factor', statement: `If $x + \\frac{1}{x} = ${k}$, find $x^2 + \\frac{1}{x^2}$.`, answer: k * k - 2,
         hint: 'Square the given equation.', steps: [`$\\left(x + \\frac1x\\right)^2 = x^2 + 2 + \\frac{1}{x^2} = ${k * k}$.`, `So the answer is $${k * k - 2}$.`] }; }],
-    [3, () => { const s = rand(3, 12), p = rand(1, s);
+    [3, () => { const s = rand(4, 12), p = rand(1, s);   // s ≥ 4 and p ≤ s keep the roots real
       return { heuristic: 'vieta', statement: `The roots of $x^2 - ${s}x + ${p} = 0$ are $u$ and $v$. Find $u^2 + v^2$.`, answer: s * s - 2 * p,
         hint: `Vieta: $u + v = ${s}$ and $uv = ${p}$. Use $(u + v)^2 - 2uv$.`, steps: [`$${s}^2 - 2 \\cdot ${p} = ${s * s - 2 * p}$.`] }; }],
   ],

@@ -31,6 +31,10 @@ export default defineConfig({
         // Precache the whole app (JS, CSS, KaTeX + Figtree fonts) so it opens instantly offline.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         cleanupOutdatedCaches: true,
+        // A new deploy takes over immediately instead of waiting until every tab is closed;
+        // registerSW then reloads the page into it.
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],

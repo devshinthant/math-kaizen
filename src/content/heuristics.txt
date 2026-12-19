@@ -2,6 +2,7 @@
 # ## id | name | domains | first tier
 # U: one-line summary   X: explanation paragraph (repeatable)   F: figure for the explanation (optional)
 # W: worked example question   G: worked example figure (optional)   V: worked step (repeatable, in order)
+# Y: your-turn question   Z: its integer answer | short solution
 # T: watch out (common pitfall)   C: cue question (repeatable)
 # Figure ids live in figures.txt. Worked examples must differ from the bank problems.
 
@@ -14,6 +15,8 @@ W: What is the remainder when $2^{50}$ is divided by $7$?
 V: List powers of 2 mod 7: $2, 4, 8 \equiv 1$. Then it repeats: $2, 4, 1, 2, 4, 1, \dots$
 V: Since $2^3 \equiv 1$, any power $(2^3)^k \equiv 1$. And $48 = 3 \cdot 16$, so $2^{48} \equiv 1$.
 V: $2^{50} = 2^{48} \cdot 2^2 \equiv 1 \cdot 4 = 4$. The remainder is $4$.
+Y: What is the remainder when $3^{20}$ is divided by $7$?
+Z: 2 | Powers of 3 mod 7: $3, 2, 6, 4, 5, 1$, so $3^6 \equiv 1$. $3^{20} = (3^6)^3 \cdot 3^2 \equiv 9 \equiv 2$.
 T: Reduce the base mod $m$ freely, but not the exponent. The exponent follows the cycle length of the powers (here 3), not $m$.
 C: Does the question only care about divisibility by some $m$?
 C: Which remainders are possible, and can I check them all?
@@ -26,6 +29,8 @@ W: What is the smallest positive integer $k$ such that $180k$ is a perfect cube?
 V: Factor: $180 = 2^2 \cdot 3^2 \cdot 5^1$.
 V: A cube needs every exponent to be a multiple of 3. Raise each exponent to the next multiple of 3: $2^3 \cdot 3^3 \cdot 5^3$.
 V: The missing part is $k = 2 \cdot 3 \cdot 5^2 = 150$. Check: $180 \cdot 150 = 27000 = 30^3$.
+Y: What is the smallest positive integer $k$ such that $72k$ is a perfect square?
+Z: 2 | $72 = 2^3 \cdot 3^2$. Only the exponent of 2 is odd, so $k = 2$: $144 = 12^2$.
 T: Look at every prime, including the ones with exponent 1. They are the easiest to miss.
 C: What are the prime exponents here?
 C: Which prime is the scarce one?
@@ -40,6 +45,8 @@ V: Small cases: $1 = 1$, $1 + 3 = 4$, $1 + 3 + 5 = 9$, $1 + 3 + 5 + 7 = 16$.
 V: These are squares: the first $n$ odd numbers seem to add to $n^2$.
 V: Why: $(n+1)^2 - n^2 = 2n + 1$, the next odd number. Each odd number adds an L-shaped layer that grows an $n \times n$ square into an $(n+1) \times (n+1)$ square.
 V: $99$ is the 50th odd number, so the sum is $50^2 = 2500$.
+Y: Find $2 + 4 + 6 + \cdots + 100$.
+Z: 2550 | Small cases: $2, 6, 12, 20$, which is $n(n+1)$ for the first $n$ even numbers. Here $n = 50$: $50 \cdot 51 = 2550$.
 T: A pattern from small cases is a guess until you can say why it continues.
 C: What happens for $n = 1, 2, 3$?
 C: Does the sequence repeat or follow a rule?
@@ -53,7 +60,9 @@ V: Factor: $(x - y)(x + y) = 15$, and $x + y \gt x - y \gt 0$.
 V: Split 15 into two factors: $1 \cdot 15$ or $3 \cdot 5$.
 V: $x - y = 1, x + y = 15$ gives $(8, 7)$. $x - y = 3, x + y = 5$ gives $(4, 1)$.
 V: So there are $2$ pairs. Check: $64 - 49 = 15$ and $16 - 1 = 15$.
-T: Both factors must have the same parity, since they differ by $2y$. Throw away splits like $2 \cdot 6$ when they appear.
+Y: How many pairs of positive integers $(x, y)$ satisfy $x^2 - y^2 = 45$?
+Z: 3 | $(x - y)(x + y) = 45$ with splits $1 \cdot 45$, $3 \cdot 15$, $5 \cdot 9$: the pairs $(23, 22)$, $(9, 6)$, $(7, 2)$.
+T: Both factors must have the same parity, since they differ by $2y$. For $x^2 - y^2 = 12$, throw away $1 \cdot 12$ and $3 \cdot 4$ (one odd, one even); only $2 \cdot 6$ works.
 C: Is there a difference of squares or a near-perfect square?
 C: Can I add a constant to make it factor?
 
@@ -65,6 +74,8 @@ W: Compute $98 \cdot 102$ without a calculator.
 V: Both numbers sit symmetrically around $100$: $98 = 100 - 2$ and $102 = 100 + 2$.
 V: $(100 - 2)(100 + 2) = 100^2 - 2^2$.
 V: $= 10000 - 4 = 9996$.
+Y: Compute $97 \cdot 103$.
+Z: 9991 | Center at 100: $(100 - 3)(100 + 3) = 10000 - 9 = 9991$.
 T: The center is often not given. Look for the average of the numbers involved.
 C: Which quantity is the natural center?
 C: What changes if I swap or substitute?
@@ -77,6 +88,8 @@ W: A code is two letters followed by two digits, and the two letters must be dif
 V: First letter: 26 options. Second letter: 25 (any letter but the first).
 V: Each digit: 10 options, with no restriction.
 V: Total: $26 \cdot 25 \cdot 10 \cdot 10 = 65000$.
+Y: How many three-digit numbers have three different digits?
+Z: 648 | First digit: 9 choices (not 0). Second: 9 (anything but the first). Third: 8. $9 \cdot 9 \cdot 8 = 648$.
 T: If an earlier choice changes how many options a later step has (not just which ones), split into cases or choose in a different order.
 C: What are the independent choices?
 C: Does every object get built exactly once?
@@ -90,6 +103,8 @@ W: In how many ways can 5 people sit around a round table, if rotations of a sea
 V: Seat them in a row first: $5! = 120$ orders.
 V: Bend the row into a circle. Each seating can start at any of the 5 seats, so each one was counted 5 times.
 V: $120 / 5 = 24$ seatings.
+Y: In how many ways can you choose a 3-person committee from 7 people?
+Z: 35 | Ordered picks: $7 \cdot 6 \cdot 5 = 210$. Each committee was counted $3! = 6$ times: $210 / 6 = 35$.
 T: Dividing only works when every object is counted the same number of times. Check that number before you divide.
 C: Am I counting the same thing several times?
 C: Exactly how many times is each object counted?
@@ -103,6 +118,8 @@ G: les-venn
 V: $18 + 15 = 33$ counts the 7 who play both twice.
 V: Students who play at least one: $18 + 15 - 7 = 26$.
 V: Neither: $30 - 26 = 4$.
+Y: Of 40 students, 25 are in the math club, 20 in the science club and 10 in both. How many are in neither?
+Z: 5 | At least one club: $25 + 20 - 10 = 35$. Neither: $40 - 35 = 5$.
 T: In a diagram, fill the overlap first, then the "only" regions: football only is $18 - 7 = 11$, chess only is $15 - 7 = 8$.
 C: Which items are counted twice?
 C: Is "none of them" easier via the opposite?
@@ -117,6 +134,8 @@ G: les-angle
 V: $AB = AC$, so the base angles are equal: $\angle B = \angle C$.
 V: Angle sum: $2\angle C = 180 - 40 = 140$, so $\angle ACB = 70^\circ$.
 V: $B, C, D$ are on a straight line: $\angle ACD = 180 - 70 = 110^\circ$.
+Y: Triangle $ABC$ has $AB = AC$ and $\angle B = 65^\circ$. Find $\angle A$ in degrees.
+Z: 50 | $\angle C = \angle B = 65^\circ$, so $\angle A = 180 - 130 = 50^\circ$.
 T: Shortcut: an exterior angle equals the sum of the two far interior angles, $40 + 70 = 110$.
 C: Which angles can I fill in right now?
 C: Is there a circle hiding in the figure?
@@ -130,6 +149,8 @@ G: les-pyth
 V: Drop the altitude $h$ from the top vertex. In an isosceles triangle it lands at the middle of the base, splitting $12$ into $6 + 6$.
 V: Pythagoras in one half: $h^2 + 6^2 = 10^2$, so $h^2 = 64$ and $h = 8$. (A 6-8-10 triangle: 3-4-5 doubled.)
 V: Area $= \frac12 \cdot 12 \cdot 8 = 48$.
+Y: A triangle has sides $13$, $13$ and $10$. Find its area.
+Z: 60 | The altitude to the base splits 10 into $5 + 5$: $h^2 = 13^2 - 5^2 = 144$, so $h = 12$. Area $= \frac12 \cdot 10 \cdot 12 = 60$.
 T: $c$ must be the longest side, opposite the right angle. $a^2 + b^2 = c^2$ is false for the other sides.
 C: Where can I create a right angle?
 C: Is this a scaled Pythagorean triple?
@@ -142,6 +163,8 @@ W: How many three-digit numbers have at least one even digit?
 V: Total three-digit numbers: $999 - 99 = 900$.
 V: The opposite: every digit odd. Each of the three digits has 5 choices ($1, 3, 5, 7, 9$), so $5^3 = 125$.
 V: At least one even digit: $900 - 125 = 775$.
+Y: How many two-digit numbers have at least one digit equal to $5$?
+Z: 18 | 90 two-digit numbers in all. With no 5: first digit 8 choices, second 9, so 72. $90 - 72 = 18$.
 T: Count the total and the opposite under the same rules. Here the first digit can't be $0$ in the total, and $0$ is not odd, so nothing breaks.
 C: Is the opposite condition simpler?
 C: What is the total without restrictions?
@@ -155,6 +178,8 @@ G: les-bij
 V: Every such path makes exactly 3 R moves and 2 U moves: 5 moves in total. The highlighted path is RRURU.
 V: So each path is a 5-letter word with three R's and two U's, and each such word is a path.
 V: Choose which 2 of the 5 positions are U: $\binom{5}{2} = 10$ paths.
+Y: How many shortest grid paths go from $(0,0)$ to $(3,3)$?
+Z: 20 | Each path is a word with three R's and three U's: $\binom{6}{3} = 20$.
 T: Make sure the encoding goes both ways: every object gives a word and every word gives an object.
 C: Can each object be written as a word or a choice?
 C: Is the encoding truly one-to-one?
@@ -168,6 +193,8 @@ G: les-area
 V: Using base $BC$: the height from $A$ is $8$ (it's the 6-8-10 split from the right-triangles lesson), so the area is $\frac12 \cdot 12 \cdot 8 = 48$.
 V: Using base $AC$: the area is also $\frac12 \cdot 10 \cdot h = 5h$.
 V: $5h = 48$, so $h = 9.6$.
+Y: A right triangle has legs $5$ and $12$. Let $h$ be the altitude to the hypotenuse. Find $13h$.
+Z: 60 | Area $= \frac12 \cdot 5 \cdot 12 = 30$, and also $\frac12 \cdot 13 \cdot h$. So $13h = 60$.
 T: Pair each base with its own height: the height must be perpendicular to the side you call the base.
 C: Which area can I compute two different ways?
 C: Do two triangles share a height?
@@ -181,6 +208,8 @@ G: les-similar
 V: $DE \parallel BC$, so $\angle ADE = \angle ABC$, and both triangles share $\angle A$. Triangles $ADE$ and $ABC$ are similar.
 V: Matching sides: $\frac{DE}{BC} = \frac{AD}{AB} = \frac{3}{3 + 2} = \frac35$.
 V: $DE = \frac35 \cdot 10 = 6$.
+Y: In triangle $ABC$, $DE \parallel BC$ with $D$ on $AB$ and $E$ on $AC$. $AD = 2$, $AB = 6$ and $BC = 12$. Find $DE$.
+Z: 4 | Triangles $ADE$ and $ABC$ are similar with ratio $\frac{AD}{AB} = \frac13$, so $DE = \frac13 \cdot 12 = 4$.
 T: Use the whole side $AB = 5$, not $DB = 2$. Ratios compare matching sides of the two triangles.
 C: Which two triangles have the same angles?
 C: Which sides correspond?
@@ -193,6 +222,8 @@ W: Find $\gcd(1071, 462)$.
 V: $1071 - 2 \cdot 462 = 147$, so $\gcd(1071, 462) = \gcd(462, 147)$.
 V: $462 - 3 \cdot 147 = 21$, so this is $\gcd(147, 21)$.
 V: $147 = 7 \cdot 21$, so the gcd is $21$.
+Y: Find $\gcd(391, 299)$.
+Z: 23 | $391 - 299 = 92$, then $299 - 3 \cdot 92 = 23$, and $92 = 4 \cdot 23$. The gcd is 23.
 T: Keep going until the remainder is $0$. The last nonzero remainder is the gcd.
 C: What can I subtract without changing the gcd?
 C: What is the remainder when I divide?
@@ -200,11 +231,13 @@ C: What is the remainder when I divide?
 ## vieta | Vieta's formulas | ALG | 3
 U: Get sums and products of roots straight from the coefficients.
 X: For $x^2 - px + q$, the roots satisfy $r + s = p$, $rs = q$. For a cubic $x^3 + ax^2 + bx + c$: sum $= -a$, pair-sum $= b$, product $= -c$.
-X: Also $P(k) = \prod (k - r_i)$ evaluates products over roots.
+X: For a monic polynomial (leading coefficient 1), $P(k) = \prod (k - r_i)$, so one value of $P$ gives a product over the roots.
 W: The roots of $x^2 - 5x + 2 = 0$ are $r$ and $s$. Find $\frac1r + \frac1s$.
 V: Vieta: $r + s = 5$ and $rs = 2$.
 V: Combine the fractions: $\frac1r + \frac1s = \frac{r + s}{rs}$.
 V: $= \frac52$. No need to find the roots, which are messy square roots.
+Y: The roots of $x^2 - 9x + 3 = 0$ are $r$ and $s$. Find $\frac1r + \frac1s$.
+Z: 3 | $\frac1r + \frac1s = \frac{r + s}{rs} = \frac93 = 3$.
 T: Watch the signs: for $x^2 + bx + c$ the sum of roots is $-b$, not $b$.
 C: Is the target symmetric in the roots?
 C: Would evaluating the polynomial at a value help?
@@ -217,6 +250,8 @@ W: Compute $\frac{1}{\sqrt1 + \sqrt2} + \frac{1}{\sqrt2 + \sqrt3} + \cdots + \fr
 V: Rationalise one term: multiply top and bottom by $\sqrt{k+1} - \sqrt k$. The bottom becomes $(k + 1) - k = 1$.
 V: So each term is $\sqrt{k+1} - \sqrt{k}$.
 V: The sum is $(\sqrt2 - \sqrt1) + (\sqrt3 - \sqrt2) + \cdots + (\sqrt{100} - \sqrt{99})$. Everything cancels except $\sqrt{100} - \sqrt1 = 9$.
+Y: Compute $\frac{1}{\sqrt1 + \sqrt2} + \frac{1}{\sqrt2 + \sqrt3} + \cdots + \frac{1}{\sqrt{24} + \sqrt{25}}$.
+Z: 4 | Each term is $\sqrt{k+1} - \sqrt k$, so the sum is $\sqrt{25} - \sqrt1 = 4$.
 T: Write out the first two and last two terms to see exactly which pieces survive.
 C: Can each term be written as $f(k) - f(k+1)$?
 C: What survives after cancelling?
@@ -229,6 +264,8 @@ W: A drawer has socks in 4 colours. How many socks must you take, without lookin
 V: Boxes: the 4 colours. A matching pair means two socks in the same box.
 V: With 4 socks you could get one of each colour, so 4 is not enough.
 V: With 5 socks in 4 boxes, some box gets two. The answer is $5$.
+Y: A drawer has socks in 3 colours. How many must you take to be sure of 3 socks of the same colour?
+Z: 7 | 6 socks can be 2 of each colour. With 7 socks in 3 colours, some colour gets at least 3.
 T: "Be sure" questions need both halves: the worst case that just fails, and the argument that one more always works.
 C: What should the boxes be?
 C: What is the largest selection that avoids it?
@@ -241,6 +278,8 @@ W: The numbers $1, 2, \dots, 10$ are on a board. A move erases two numbers and w
 V: Track the parity of the sum. Replacing $a, b$ by $a - b$ changes the sum by $-2b$, an even number.
 V: So the sum stays odd or stays even. At the start it is $1 + 2 + \cdots + 10 = 55$, which is odd.
 V: The last number must be odd, so it can never be $0$.
+Y: The numbers $1, 2, 3, 4, 5$ are on a board. A move erases two numbers $a, b$ and writes $a + b - 1$. After 4 moves one number is left. What is it?
+Z: 11 | Each move lowers the sum by 1 and the count by 1, so sum minus count never changes: $15 - 5 = 10$. At the end, $x - 1 = 10$, so $x = 11$.
 T: Test a candidate invariant on one move before relying on it.
 C: What stays the same after each move?
 C: Can I rewrite the move as a product or sum?
@@ -253,6 +292,8 @@ W: You climb 6 stairs, taking 1 or 2 steps at a time. In how many ways can you r
 V: Let $a_n$ be the number of ways to climb $n$ stairs. The last move is 1 step (from stair $n - 1$) or 2 steps (from stair $n - 2$).
 V: So $a_n = a_{n-1} + a_{n-2}$, with $a_1 = 1$ and $a_2 = 2$.
 V: $a_3 = 3$, $a_4 = 5$, $a_5 = 8$, $a_6 = 13$.
+Y: In how many ways can you climb 7 stairs, taking 1 or 2 steps at a time?
+Z: 21 | $a_n = a_{n-1} + a_{n-2}$: $1, 2, 3, 5, 8, 13, 21$.
 T: Check the first values by hand. Most recursion mistakes are in the starting cases.
 C: What happens to the last element?
 C: Do small cases match a known sequence?
@@ -265,6 +306,8 @@ W: A rectangle has area $36$. What is its smallest possible perimeter?
 V: Let the sides be $a$ and $b$, with $ab = 36$. The perimeter is $2(a + b)$.
 V: AM–GM: $a + b \ge 2\sqrt{ab} = 2 \cdot 6 = 12$.
 V: Equality when $a = b = 6$, a square. The smallest perimeter is $24$.
+Y: A rectangle has perimeter $20$. What is its largest possible area?
+Z: 25 | $a + b = 10$, and AM–GM gives $ab \le \left(\frac{a+b}{2}\right)^2 = 25$, with equality for the 5-by-5 square.
 T: A bound only counts as the minimum if equality can actually happen. Always find the case where it does.
 C: Is some product constant?
 C: When are the terms equal?
@@ -279,6 +322,8 @@ G: les-power
 V: Measure each secant from $P$: $PB = PA + AB = 9$.
 V: Power of a point: $PA \cdot PB = PC \cdot PD$, so $4 \cdot 9 = 3 \cdot PD$ and $PD = 12$.
 V: $CD = PD - PC = 12 - 3 = 9$.
+Y: From a point $P$ outside a circle, a tangent touches it at $T$. A line through $P$ meets the circle at $A$ and $B$ with $PA = 4$ and $PB = 9$. Find $PT$.
+Z: 6 | $PT^2 = PA \cdot PB = 36$, so $PT = 6$.
 T: From an outside point, multiply whole lengths from $P$ ($PA \cdot PB$), not the near part times the chord ($PA \cdot AB$).
 C: Do two lines through one point meet the same circle?
 C: Is there a tangent?
