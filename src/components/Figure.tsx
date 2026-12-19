@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { FIGS } from '../content/index.ts';
-import type { Pt } from '../content/figures.ts';
+import { parseFigures, type Fig, type Pt } from '../content/figures.ts';
 
 const SIZE = 240, PAD = 30;
 const DIR: Record<string, Pt> = { n: [0, -1], ne: [0.7, -0.7], e: [1, 0], se: [0.7, 0.7], s: [0, 1], sw: [-0.7, 0.7], w: [-1, 0], nw: [-0.7, -0.7] };
@@ -10,9 +10,16 @@ const unit = (v: Pt): Pt => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0
 const f = (n: number) => +n.toFixed(1);
 const lbl = (s: string) => s.replace(/_/g, ' ');
 
-/** Draws a diagram from figures.txt. Unknown ids render nothing (the content check catches them). */
-export const Figure = memo(function Figure({ id }: { id?: string }) {
-  const fig = id ? FIGS[id] : undefined;
+// Generated drills carry their figure as a script; parse each one once.
+const inline = new Map<string, Fig | undefined>();
+const fromSrc = (src: string) => {
+  if (!inline.has(src)) { const { figs, errors } = parseFigures(`## inline\n${src}`); inline.set(src, errors.length ? undefined : figs.inline); }
+  return inline.get(src);
+};
+
+/** Draws a diagram from figures.txt (by id) or from an inline script. Unknown or broken figures render nothing. */
+export const Figure = memo(function Figure({ id, src }: { id?: string; src?: string }) {
+  const fig = id ? FIGS[id] : src ? fromSrc(src) : undefined;
   if (!fig) return null;
 
   // Bounds: every point, plus circles and grids.

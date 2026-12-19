@@ -49,7 +49,7 @@ export function RunScreen({ S, run, a }: { S: UserState; run: Run; a: RunActions
       <article className="card">
         <div className="meta">{DOMAIN_NAME[p.domain]} · T{p.tier} {TIER_NAME[p.tier]}{p.rating && run.mode !== 'place' ? ` · ${p.rating}` : ''}</div>
         <div className="q"><Tex>{p.statement}</Tex></div>
-        <Figure id={p.fig} />
+        <Figure id={p.fig} src={p.figSrc} />
       </article>
 
       {run.hints > 0 && (

@@ -9,12 +9,20 @@ try {
   const { makeDrill } = await vite.ssrLoadModule('/src/lib/drills.ts');
   const { P, PB } = await vite.ssrLoadModule('/src/content/index.ts');
   const { DOMAINS } = await vite.ssrLoadModule('/src/lib/types.ts');
+  const { parseFigures } = await vite.ssrLoadModule('/src/content/figures.ts');
 
-  // Drills: 2000 samples per domain/tier must give non-negative integer answers.
+  // Drills: 500 samples per domain/tier must give non-negative integer answers and valid diagrams.
+  let drillFigs = 0;
   for (const d of DOMAINS) for (const t of [1, 2, 3, 4]) for (let i = 0; i < 500; i++) {
     const p = makeDrill(d, t);
     if (!Number.isInteger(p.answer) || p.answer < 0) fail(`drill ${d} T${t}: ${p.statement} -> ${p.answer}`);
+    if (p.figSrc) {
+      drillFigs++;
+      const { errors } = parseFigures(`## drill\n${p.figSrc}`);
+      if (errors.length) fail(`drill ${d} T${t} figure: ${errors.join('; ')}`);
+    }
   }
+  if (!drillFigs) fail('no drill produced a figure');
 
   // Placement: answer correctly up to tier 3, wrong above.
   let S = E.freshState();
@@ -57,7 +65,7 @@ try {
   Date.now = realNow;
   if (S.streak.cur !== 30) fail(`streak ${S.streak.cur}, expected 30`);
   const seen = Object.keys(S.seen).length, met = Object.keys(S.h).length;
-  console.log(`Smoke OK: ${P.length} problems, 8000 drills checked, 30 days simulated.`);
+  console.log(`Smoke OK: ${P.length} problems, 8000 drills checked (${drillFigs} with diagrams), 30 days simulated.`);
   console.log(`  ratings: ${DOMAINS.map(d => `${d} ${Math.round(S.dom[d].r)}`).join(', ')}`);
   console.log(`  problems seen ${seen}, ideas met ${met}, reviews pending ${Object.keys(S.rev).length}, streak ${S.streak.cur}`);
   JSON.stringify(S); structuredClone(S);   // state must stay plain JSON

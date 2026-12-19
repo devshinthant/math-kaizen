@@ -43,6 +43,7 @@ export interface Problem {
   errors: CommonError[];
   fig?: string;      // figure shown with the question
   solFig?: string;   // figure shown with the solution
+  figSrc?: string;   // generated drills: an inline figure script instead of an id
 }
 
 export interface RatingState { r: number; n: number }

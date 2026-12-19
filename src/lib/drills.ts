@@ -11,7 +11,14 @@ const powMod = (a: number, b: number, m: number) => { let r = 1; for (let i = 0;
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 const choose = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return Math.round(r); };
 
-type Gen = () => { heuristic: string; statement: string; answer: number; hint: string; steps: string[] };
+type Gen = () => { heuristic: string; statement: string; answer: number; hint: string; steps: string[]; fig?: string };
+
+// Diagram scripts (figures.txt format) for generated problems.
+const onCircle = (n: number, r: number, start = 90) => Array.from({ length: n }, (_, i) => {
+  const t = ((start + (360 * i) / n) * Math.PI) / 180;
+  return `pt p${i} ${(r * Math.cos(t)).toFixed(2)} ${(r * Math.sin(t)).toFixed(2)} -`;
+});
+const ngon = (n: number) => [...onCircle(n, 3), `poly ${Array.from({ length: n }, (_, i) => `p${i}`).join(' ')}`];
 const GENS: Record<Domain, [Tier, Gen][]> = {
   NT: [
     [1, () => { const n = rand(1000, 9999), s = [...String(n)].reduce((a, b) => a + +b, 0);
@@ -42,7 +49,8 @@ const GENS: Record<Domain, [Tier, Gen][]> = {
     [1, () => { const n = rand(5, 20);
       return { heuristic: 'divide', statement: `How many diagonals does a convex polygon with $${n}$ sides have?`, answer: (n * (n - 3)) / 2,
         hint: 'Each vertex joins every vertex except itself and its two neighbours.',
-        steps: [`Each vertex starts $${n - 3}$ diagonals: $${n} \\cdot ${n - 3} = ${n * (n - 3)}$.`, `Each diagonal is counted from both ends: $${n * (n - 3)} / 2 = ${(n * (n - 3)) / 2}$.`] }; }],
+        steps: [`Each vertex starts $${n - 3}$ diagonals: $${n} \\cdot ${n - 3} = ${n * (n - 3)}$.`, `Each diagonal is counted from both ends: $${n * (n - 3)} / 2 = ${(n * (n - 3)) / 2}$.`],
+        fig: [...ngon(n), `seg p0 p${Math.floor(n / 2)} dash hl`].join('\n') }; }],
     [1, () => { const [p, q] = shuffle([2, 3, 5, 7]).slice(0, 2).sort((a, b) => a - b), N = rand(50, 300);
       const A = Math.floor(N / p), B = Math.floor(N / q), C = Math.floor(N / (p * q));
       return { heuristic: 'incexc', statement: `How many integers from $1$ to $${N}$ are divisible by $${p}$ or $${q}$?`, answer: A + B - C,
@@ -69,21 +77,28 @@ const GENS: Record<Domain, [Tier, Gen][]> = {
   GEOM: [
     [1, () => { const n = rand(5, 14);
       return { heuristic: 'angle', statement: `What is the sum of the interior angles of a convex polygon with $${n}$ sides, in degrees?`, answer: (n - 2) * 180,
-        hint: 'Split it into triangles from one vertex.', steps: [`$(${n} - 2) \\cdot 180 = ${(n - 2) * 180}$.`] }; }],
+        hint: 'Split it into triangles from one vertex.', steps: [`$(${n} - 2) \\cdot 180 = ${(n - 2) * 180}$.`],
+        fig: ngon(n).join('\n') }; }],
     [1, () => { const [x, y, z] = pickOne([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]]), m = rand(1, 6);
       return { heuristic: 'pyth', statement: `A right triangle has legs $${x * m}$ and $${y * m}$. How long is the hypotenuse?`, answer: z * m,
-        hint: 'Look for a scaled Pythagorean triple.', steps: [`It's ${x}-${y}-${z} scaled by ${m}: the hypotenuse is $${z * m}$.`] }; }],
+        hint: 'Look for a scaled Pythagorean triple.', steps: [`It's ${x}-${y}-${z} scaled by ${m}: the hypotenuse is $${z * m}$.`],
+        fig: [`pt A 0 0`, `pt B ${y} 0`, `pt C 0 ${x}`, 'poly A B C', 'right B A C', `len A B ${y * m}`, `len A C ${x * m}`, 'len B C ? hl'].join('\n') }; }],
     [2, () => { const n = pickOne([5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36]);
       return { heuristic: 'angle', statement: `Each interior angle of a regular polygon is $${180 - 360 / n}^\\circ$. How many sides does it have?`, answer: n,
         hint: 'Use exterior angles: they add up to $360^\\circ$.', steps: [`Each exterior angle is $${360 / n}^\\circ$, so there are $360 / ${360 / n} = ${n}$ sides.`] }; }],
     [3, () => { const x = 2 * rand(20, 85);
       return { heuristic: 'angle', statement: `An arc of a circle measures $${x}^\\circ$. How many degrees is an inscribed angle that cuts off this arc?`, answer: x / 2,
-        hint: 'An inscribed angle is half its arc.', steps: [`$${x} / 2 = ${x / 2}$.`] }; }],
+        hint: 'An inscribed angle is half its arc.', steps: [`$${x} / 2 = ${x / 2}$.`],
+        fig: (() => {
+          const at = (deg: number, name: string, dir: string) => { const t = (deg * Math.PI) / 180; return `pt ${name} ${(3 * Math.cos(t)).toFixed(2)} ${(3 * Math.sin(t)).toFixed(2)} ${dir}`; };
+          return ['pt O 0 0 -', at(270 - x / 2, 'A', 'sw'), at(270 + x / 2, 'B', 'se'), at(90, 'C', 'n'), 'circ O 3', 'arc O A B hl',
+            'seg C A', 'seg C B', 'ang A C B ? hl', `text 0 -3.75 ${x}° hl`].join('\n');
+        })() }; }],
   ],
 };
 
 export function makeDrill(domain: Domain, tier: Tier): Problem {
   const g = pickOne(GENS[domain].filter(([t]) => t <= tier))[1]();
   return { id: null, domain, tier, rating: 0, heuristic: g.heuristic, secondary: [], statement: g.statement,
-    answer: g.answer, hints: [g.hint], steps: g.steps, insight: '', errors: [] };
+    answer: g.answer, hints: [g.hint], steps: g.steps, insight: '', errors: [], figSrc: g.fig };
 }

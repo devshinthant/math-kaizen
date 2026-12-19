@@ -16,7 +16,7 @@ export interface Fig { pts: Record<string, Pt>; dir: Record<string, string>; cmd
 const FLAGS = new Set(['hl', 'dash', 'fill', 'flip']);
 const DIRS = new Set(['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw', '-']);
 const ARITY: Record<string, [number, number]> = {   // [min, max] point arguments
-  poly: [3, 12], path: [2, 12], seg: [2, 2], arrow: [2, 2], circ: [1, 2], arc: [3, 3], right: [3, 3], ang: [3, 3],
+  poly: [3, 40], path: [2, 40], seg: [2, 2], arrow: [2, 2], circ: [1, 2], arc: [3, 3], right: [3, 3], ang: [3, 3],
   len: [2, 2], tick: [2, 2], dot: [1, 1],
 };
 

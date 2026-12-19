@@ -12,5 +12,15 @@ createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictM
 
 // Offline + install support. Registration fails harmlessly where service workers aren't allowed.
 if ('serviceWorker' in navigator) {
-  import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true })).catch(() => {});
+  // An open or installed app never navigates, so also check for a new deploy when it comes back to the foreground
+  // and every 30 minutes. A new version activates at once and the page reloads into it.
+  import('virtual:pwa-register').then(({ registerSW }) => registerSW({
+    immediate: true,
+    onRegisteredSW(_url, reg) {
+      if (!reg) return;
+      const check = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+      setInterval(check, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    },
+  })).catch(() => {});
 }
