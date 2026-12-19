@@ -22,7 +22,10 @@ export function parseHeuristics(txt: string): Heuristic[] {
     domains: d.split(',').map(s => s.trim()) as Domain[],
     minTier: +t as Tier,
     summary: L.U?.[0] ?? '',
-    explanation: (L.X ?? []).join(' '),
+    explanation: L.X ?? [],
+    fig: L.F?.[0],
+    example: { q: (L.W ?? []).join(' '), fig: L.G?.[0], steps: L.V ?? [] },
+    pitfall: L.T?.[0] ?? '',
     cues: L.C ?? [],
   }));
 }
@@ -44,19 +47,25 @@ export function parseProblems(txt: string): Problem[] {
       const [a, tag, ...rest] = x.split('|').map(s => s.trim());
       return { answer: +a, tag: tag as ErrorTag, explanation: rest.join(' ') };
     }),
+    fig: L.F?.[0],
+    solFig: L.G?.[0],
   }));
 }
 
 /** Returns a list of problems with the content; empty means valid. */
-export function validate(hs: Heuristic[], ps: Problem[]): string[] {
+export function validate(hs: Heuristic[], ps: Problem[], figs: Record<string, unknown>): string[] {
   const out: string[] = [];
+  const fig = (at: string, id?: string) => { if (id && !figs[id]) out.push(`${at}: unknown figure ${id}`); };
   const hid = new Set<string>();
   for (const h of hs) {
     if (hid.has(h.id)) out.push(`idea ${h.id}: duplicate id`);
     hid.add(h.id);
     if (!h.domains.every(d => DOMAINS.includes(d))) out.push(`idea ${h.id}: unknown domain`);
     if (![1, 2, 3, 4].includes(h.minTier)) out.push(`idea ${h.id}: tier must be 1-4`);
-    if (!h.summary || !h.explanation || h.cues.length === 0) out.push(`idea ${h.id}: needs U, X and at least one C`);
+    if (!h.summary || !h.explanation.length || h.cues.length === 0) out.push(`idea ${h.id}: needs U, X and at least one C`);
+    if (!h.example.q || h.example.steps.length < 2 || !h.pitfall) out.push(`idea ${h.id}: needs W, at least two V and T`);
+    fig(`idea ${h.id}`, h.fig); fig(`idea ${h.id}`, h.example.fig);
+    if (/[<>]/.test(h.example.q + h.example.steps.join('') + h.explanation.join(''))) out.push(`idea ${h.id}: use \\lt / \\gt instead of < >`);
   }
   const pid = new Set<string>();
   for (const p of ps) {
@@ -75,6 +84,7 @@ export function validate(hs: Heuristic[], ps: Problem[]): string[] {
       if (e.answer === p.answer) out.push(`${at}: error answer equals the right answer`);
       if (!(e.tag in ERROR_NAME)) out.push(`${at}: unknown error tag ${e.tag}`);
     }
+    fig(at, p.fig); fig(at, p.solFig);
     if (/[<>]/.test(p.statement + p.hints.join('') + p.steps.join(''))) out.push(`${at}: use \\lt / \\gt instead of < >`);
   }
   for (const h of hs) if (!ps.some(p => p.heuristic === h.id)) out.push(`idea ${h.id}: no problem uses it as key idea`);

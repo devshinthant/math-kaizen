@@ -11,14 +11,17 @@ export const ERROR_NAME: Record<ErrorTag, string> = {
   'off-by-one': 'Off by one', 'no-idea': 'No idea where to start', misread: 'Misread the question',
 };
 
-/** A reusable problem-solving idea ("tool"), shown as the daily concept card. */
+/** A reusable problem-solving idea ("tool"), taught as a short lesson with a worked example. */
 export interface Heuristic {
   id: string;
   name: string;
   domains: Domain[];
   minTier: Tier;
   summary: string;
-  explanation: string;
+  explanation: string[];    // paragraphs
+  fig?: string;             // figure id shown with the explanation
+  example: { q: string; fig?: string; steps: string[] };
+  pitfall: string;
   cues: string[];
 }
 
@@ -38,6 +41,8 @@ export interface Problem {
   steps: string[];
   insight: string;
   errors: CommonError[];
+  fig?: string;      // figure shown with the question
+  solFig?: string;   // figure shown with the solution
 }
 
 export interface RatingState { r: number; n: number }

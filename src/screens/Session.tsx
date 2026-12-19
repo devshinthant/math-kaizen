@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { H } from '../content/index.ts';
 import { hintLabels, PLACEMENT_ITEMS, shownStreak } from '../lib/engine.ts';
 import { DOMAIN_NAME, ERROR_NAME, TIER_NAME, type Domain, type ErrorTag, type Run, type UserState } from '../lib/types.ts';
+import { Figure } from '../components/Figure.tsx';
 import { Tex } from '../components/Tex.tsx';
 import { Mark, Segments, TopBar } from '../components/ui.tsx';
 import { ITEM_LABEL } from './Today.tsx';
@@ -16,6 +17,7 @@ export interface RunActions {
   tag: (t: ErrorTag) => void;
   next: () => void;
   quit: () => void;
+  learn: (ideaId: string) => void;
 }
 
 function Timer({ t0 }: { t0: number }) {
@@ -47,6 +49,7 @@ export function RunScreen({ S, run, a }: { S: UserState; run: Run; a: RunActions
       <article className="card">
         <div className="meta">{DOMAIN_NAME[p.domain]} · T{p.tier} {TIER_NAME[p.tier]}{p.rating && run.mode !== 'place' ? ` · ${p.rating}` : ''}</div>
         <div className="q"><Tex>{p.statement}</Tex></div>
+        <Figure id={p.fig} />
       </article>
 
       {run.hints > 0 && (
@@ -74,7 +77,10 @@ export function RunScreen({ S, run, a }: { S: UserState; run: Run; a: RunActions
         <p className="msg" role="status">{msg}</p>
         {run.mode === 'place'
           ? <button className="btn sec" onClick={a.idk}>I don’t know yet</button>
-          : run.hints < p.hints.length && <button className="btn sec" onClick={a.hint}>{run.kind === 'drill' ? 'Show method' : `Hint ${run.hints + 1} of ${p.hints.length}`}</button>}
+          : <>
+            {run.hints < p.hints.length && <button className="btn sec" onClick={a.hint}>{run.kind === 'drill' ? 'Show method' : `Hint ${run.hints + 1} of ${p.hints.length}`}</button>}
+            <button className="link" onClick={a.idk}>I’m stuck, show the full solution</button>
+          </>}
       </>}
 
       {!asking && <Feedback S={S} run={run} a={a} innerRef={fb} />}
@@ -100,7 +106,11 @@ function Feedback({ S, run, a, innerRef }: { S: UserState; run: Run; a: RunActio
       {!wrong && (
         <div className="sol">
           <ol>{p.steps.map((s, i) => <li key={i}><Tex>{s}</Tex></li>)}</ol>
+          <Figure id={p.solFig} />
           {p.insight && <p className="ins"><Tex>{p.insight}</Tex></p>}
+          {run.mode !== 'place' && H[p.heuristic] && (
+            <button className="link" onClick={() => a.learn(p.heuristic)}>Learn the idea: {H[p.heuristic].name} ›</button>
+          )}
         </div>
       )}
 
@@ -118,27 +128,6 @@ function Feedback({ S, run, a, innerRef }: { S: UserState; run: Run; a: RunActio
         </> : <button className="btn" onClick={a.next}>{last ? 'Finish session' : run.mode === 'free' ? 'Next problem' : 'Next'}</button>}
       </div>
     </section>
-  );
-}
-
-export function Concept({ S, onGot, onQuit }: { S: UserState; onGot: () => void; onQuit: () => void }) {
-  const s = S.session!, it = s.items[s.i];
-  if (it.k !== 'concept') return null;
-  const h = H[it.h];
-  return (
-    <>
-      <TopBar label={S.h[it.h]?.seen ? 'Revisit an idea' : 'New idea'} onQuit={onQuit} />
-      <Segments n={s.items.length} i={s.i} />
-      <article className="concept">
-        <div className="meta">{h.domains.map(d => DOMAIN_NAME[d]).join(' · ')}</div>
-        <h1>{h.name}</h1>
-        <p className="lead"><Tex>{h.summary}</Tex></p>
-        <p><Tex>{h.explanation}</Tex></p>
-        <h2>Ask yourself</h2>
-        <ul>{h.cues.map((c, i) => <li key={i}><Tex>{c}</Tex></li>)}</ul>
-      </article>
-      <button className="btn" onClick={onGot}>Got it, try a problem</button>
-    </>
   );
 }
 

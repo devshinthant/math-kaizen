@@ -2,6 +2,7 @@
 # ## id | domain | tier | rating | key idea | other ideas (comma list)
 # Q: question  A: integer answer  H: hint (in order, 3 or 4)  S: solution step  I: insight
 # E: wrong answer | error tag | explanation
+# F: figure shown with the question  G: figure shown with the solution (ids in figures.txt)
 # Math goes between $...$. Use \lt and \gt instead of < and >.
 
 ## nt1a | NT | 1 | 820 | mod |
@@ -15,6 +16,7 @@ S: Digit sum $2+0+2+6 = 10 \equiv 1 \pmod 9$.
 I: Mod 9 (and mod 3), a number behaves like its digit sum.
 E: 10 | slip | 10 is the digit sum; reduce it once more mod 9.
 ## nt1b | NT | 1 | 860 | primes |
+G: nt1b-s
 Q: How many positive divisors does $72$ have?
 A: 12
 H: Listing works but is easy to get wrong. What describes every divisor at once?
@@ -26,6 +28,7 @@ I: $n = p^a q^b \cdots$ has $(a+1)(b+1)\cdots$ divisors.
 E: 6 | wrong-tool | $3 \cdot 2$ forgets that exponent 0 is allowed: use $(3+1)(2+1)$.
 E: 10 | missed-case | Listing missed some. Count with the prime factorization instead.
 ## nt1c | NT | 1 | 880 | small | mod
+G: nt1c-s
 Q: What is the units digit of $3^{2026}$?
 A: 9
 H: Write down the units digits of $3^1, 3^2, 3^3, 3^4, 3^5$. Notice anything?
@@ -145,6 +148,7 @@ I: To test $d \mid f(n)$, replace $n$ by its value mod $d$: the remainder is a c
 E: 900 | misread | $900$ is $n + 10$; subtract 10.
 E: 1090 | slip | $(-10)^3 = -1000$, so the remainder is $-900$, not $-1100$.
 ## c1a | COMB | 1 | 800 | case |
+G: c1a-s
 Q: How many three-digit numbers have all three digits odd?
 A: 125
 H: Build the number one digit at a time. How many choices for each place?
@@ -155,6 +159,8 @@ S: $5^3 = 125$.
 I: When choices are independent, multiply the number of options at each step.
 E: 15 | wrong-tool | Choices multiply, not add: $5 \cdot 5 \cdot 5$.
 ## c1b | COMB | 1 | 840 | divide |
+F: c1b
+G: c1b-s
 Q: Twelve people meet and every pair shakes hands once. How many handshakes are there?
 A: 66
 H: How many hands does each person shake?
@@ -166,6 +172,7 @@ I: If each object is counted exactly $k$ times, divide by $k$.
 E: 132 | missed-case | Each handshake was counted twice, once per person.
 E: 72 | misread | Nobody shakes their own hand: use 11, not 12.
 ## c1c | COMB | 1 | 880 | incexc |
+G: c1c-s
 Q: How many integers from $1$ to $100$ are multiples of $3$ or $5$?
 A: 47
 H: Count multiples of 3 and multiples of 5. Is anything counted twice?
@@ -199,6 +206,7 @@ I: Arrangements with repeats: $\frac{n!}{a!\,b!\cdots}$.
 E: 720 | missed-case | Identical letters make many of those orders the same word.
 E: 120 | missed-case | Divide by both $3!$ (the A's) and $2!$ (the N's).
 ## c2c | COMB | 2 | 1080 | bij |
+F: c2c
 Q: How many paths go from $(0,0)$ to $(4,3)$ if each step moves one unit right or one unit up?
 A: 35
 H: Write a path as a list of moves. What do all paths have in common?
@@ -209,6 +217,7 @@ S: Choose positions of the U's: $\binom{7}{3} = 35$.
 I: Turn the objects into words or choices you already know how to count.
 E: 12 | wrong-tool | $4 \cdot 3$ doesn't count paths. Encode each path as a word.
 ## c3a | COMB | 3 | 1200 | bij |
+G: c3a-s
 Q: How many solutions in non-negative integers does $a + b + c = 10$ have?
 A: 66
 H: Picture 10 identical stars split into 3 groups.
@@ -220,6 +229,7 @@ I: Distributing $n$ identical items into $k$ boxes: $\binom{n+k-1}{k-1}$.
 E: 36 | misread | $\binom{9}{2}$ counts positive solutions; zero is allowed here.
 E: 55 | off-by-one | 10 stars plus 2 bars make 12 positions, not 11.
 ## c3b | COMB | 3 | 1230 | pigeon |
+G: c3b-s
 Q: What is the smallest number of integers you must choose from $\{1, 2, \dots, 20\}$ to be sure that two of them add up to $21$?
 A: 11
 H: Which pairs of numbers add up to 21?
@@ -286,6 +296,7 @@ S: The largest is $25$.
 I: Center your variable; symmetric choices cancel terms.
 E: 24 | misread | 24 is the middle number; the question asks for the largest.
 ## a1b | ALG | 1 | 830 | sym |
+G: a1b-s
 Q: Compute $1 + 2 + 3 + \cdots + 100$.
 A: 5050
 H: Pair the first and last terms. What do you notice?
@@ -297,6 +308,7 @@ I: Write a sum forwards and backwards and add.
 E: 5000 | slip | Each pair adds to 101, not 100.
 E: 10100 | missed-case | 100 numbers make 50 pairs, not 100.
 ## a1c | ALG | 1 | 870 | factor |
+G: a1c-s
 Q: Compute $101^2 - 99^2$.
 A: 400
 H: Can you avoid squaring both numbers?
@@ -326,6 +338,7 @@ S: $(n - 1)(n + 1) = n^2 - 1$.
 S: $n^2 - (n^2 - 1) = 1$.
 I: Replace a specific number with a letter and the structure becomes obvious.
 ## a2c | ALG | 2 | 1060 | factor |
+G: a2c-s
 Q: Find the positive integer $n$ with $n^2 + 2n = 99$.
 A: 9
 H: The left side is almost a perfect square. Which one?
@@ -398,6 +411,7 @@ S: $f(x) = 2 - 3x$, so $f(-4) = 14$.
 I: Swap-substitutions create a system; solve it like linear equations.
 E: 12 | slip | Check: $f(x) = 2 - 3x$, so $f(-4) = 2 + 12$.
 ## g1a | GEOM | 1 | 800 | angle |
+F: g1a
 Q: Two angles of a triangle measure $47^\circ$ and $68^\circ$. How many degrees is the third angle?
 A: 65
 H: What do the angles of every triangle add up to?
@@ -407,6 +421,7 @@ S: $180 - 47 - 68 = 65$.
 I: Angle facts (triangle $180^\circ$, straight line $180^\circ$, around a point $360^\circ$) unlock most angle chases.
 E: 245 | wrong-tool | $360^\circ$ is around a point. A triangle's angles add to $180^\circ$.
 ## g1b | GEOM | 1 | 830 | pyth |
+F: g1b
 Q: A right triangle has legs $9$ and $12$. How long is the hypotenuse?
 A: 15
 H: Do these numbers share a factor?
@@ -417,6 +432,8 @@ S: It's a 3-4-5 triangle scaled by 3.
 I: Spot scaled triples: 3-4-5, 5-12-13, 8-15-17.
 E: 21 | wrong-tool | Side lengths don't add; their squares do.
 ## g1c | GEOM | 1 | 870 | angle |
+F: g1c
+G: g1c-s
 Q: What is the sum of the interior angles of a hexagon, in degrees?
 A: 720
 H: Can you cut a hexagon into shapes whose angles you know?
@@ -428,6 +445,7 @@ I: An $n$-gon has angle sum $(n - 2) \cdot 180^\circ$.
 E: 1080 | wrong-tool | Six triangles from the center include the $360^\circ$ around the center; subtract it.
 E: 360 | misread | $360^\circ$ is the sum of the exterior angles.
 ## g2a | GEOM | 2 | 1020 | area | pyth
+F: g2a
 Q: A right triangle has legs $6$ and $8$. Let $h$ be the altitude to the hypotenuse. Find $5h$.
 A: 24
 H: Which quantity can you compute in two different ways?
@@ -448,6 +466,7 @@ S: $360 / 24 = 15$ sides.
 I: For regular polygons, think exterior angles: $n = 360 / \text{exterior angle}$.
 E: 24 | misread | $24^\circ$ is the exterior angle; the number of sides is $360 / 24$.
 ## g2c | GEOM | 2 | 1050 | similar |
+F: g2c
 Q: A person $6$ ft tall casts a $4$ ft shadow. At the same moment a tree casts a $30$ ft shadow. How tall is the tree, in feet?
 A: 45
 H: The sun's rays hit both at the same angle. What does that make the two triangles?
@@ -457,6 +476,8 @@ S: $h = 30 \cdot \frac{6}{4} = 45$.
 I: Equal angles give similar triangles, and similar triangles give ratios.
 E: 20 | wrong-tool | The ratio is upside down: height over shadow is $6/4$, not $4/6$.
 ## g3a | GEOM | 3 | 1220 | pyth | area
+F: g3a
+G: g3a-s
 Q: Triangle $ABC$ has $AB = 13$, $BC = 14$, $CA = 15$. Find its area.
 A: 84
 H: Drop the altitude to the side of length 14. What unknowns appear?
@@ -467,6 +488,8 @@ S: Area $= \frac12 \cdot 14 \cdot 12 = 84$.
 I: An altitude splits a triangle into two right triangles that share a side.
 E: 168 | slip | The area is half of base times height.
 ## g3b | GEOM | 3 | 1250 | area |
+F: g3b
+G: g3b-s
 Q: A circle is inscribed in a right triangle with legs $5$ and $12$. Find its radius.
 A: 2
 H: Join the circle's center to the three vertices. What shapes do you get?
@@ -477,6 +500,7 @@ S: $30 = 15r$, so $r = 2$.
 I: The incenter splits a triangle into three triangles of height $r$.
 E: 1 | slip | Use the semiperimeter (15), not the perimeter (30).
 ## g3c | GEOM | 3 | 1180 | angle |
+F: g3c
 Q: Points $A$, $B$, $C$ lie on a circle. The arc $AB$ that does not contain $C$ measures $140^\circ$. Find $\angle ACB$ in degrees.
 A: 70
 H: How is an angle at the circle related to the arc it cuts off?
@@ -487,6 +511,8 @@ I: An angle on the circle is half the central angle on the same arc.
 E: 140 | wrong-tool | That's the central angle; the inscribed angle is half of it.
 E: 110 | misread | Use the arc not containing $C$: $140^\circ$, not $220^\circ$.
 ## g4a | GEOM | 4 | 1400 | power | similar
+F: g4a
+G: g4a-s
 Q: Chords $AB$ and $CD$ of a circle cross at a point $P$ inside the circle. $AP = 4$, $PB = 9$ and $CP = 3$. Find $PD$.
 A: 12
 H: Which triangles formed by the chords look alike?
@@ -496,6 +522,7 @@ S: Triangles $APC$ and $DPB$ are similar, which gives $AP \cdot PB = CP \cdot PD
 S: $36 = 3 \cdot PD$, so $PD = 12$.
 I: Through a point, the products of chord segments are equal.
 ## g4b | GEOM | 4 | 1430 | power |
+F: g4b
 Q: From a point $P$ outside a circle, a tangent touches the circle at $T$ with $PT = 12$. A line through $P$ meets the circle at $A$ and $B$, with $PA = 8$ and $A$ between $P$ and $B$. Find $AB$.
 A: 10
 H: A tangent is a limiting case of a secant. Which product stays the same?
@@ -506,6 +533,7 @@ S: $AB = PB - PA = 10$.
 I: The tangent squared equals the product of the secant segments from the same point.
 E: 18 | misread | $18$ is $PB$; subtract $PA$.
 ## g4c | GEOM | 4 | 1460 | area | similar
+F: g4c
 Q: In triangle $ABC$, $AB = 10$, $AC = 15$ and $BC = 20$. The bisector of angle $A$ meets $BC$ at $D$. Find $BD$.
 A: 8
 H: Triangles $ABD$ and $ACD$ share the height from $A$. Compare their areas another way.

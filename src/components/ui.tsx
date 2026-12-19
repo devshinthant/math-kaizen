@@ -19,10 +19,10 @@ export function Segments({ n, i }: { n: number; i: number }) {
   return <div className="seg">{Array.from({ length: n }, (_, j) => <i key={j} className={j < i ? 'on' : j === i ? 'now' : ''} />)}</div>;
 }
 
-export function TopBar({ label, onQuit, right }: { label: string; onQuit: () => void; right?: React.ReactNode }) {
+export function TopBar({ label, onQuit, right, back }: { label: string; onQuit: () => void; right?: React.ReactNode; back?: boolean }) {
   return (
     <div className="bar">
-      <button className="x" onClick={onQuit} aria-label="Leave">×</button>
+      <button className="x" onClick={onQuit} aria-label={back ? 'Back' : 'Leave'}>{back ? '‹' : '×'}</button>
       <span className="lab">{label}</span>
       {right}
     </div>

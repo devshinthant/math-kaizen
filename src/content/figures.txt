@@ -1,0 +1,613 @@
+# Diagrams. Format and commands: see figures.ts. Coordinates are maths-style (y up).
+# Problem figures (F) show only what the question gives; solution figures (G) may show the key step.
+
+## g1a
+pt A 0 0
+pt B 6 0
+pt C 4.19 4.49
+poly A B C
+ang B A C 47°
+ang C B A 68°
+ang A C B ? hl
+
+## g1b
+pt A 0 0
+pt B 12 0
+pt C 0 9
+poly A B C
+right B A C
+len A B 12
+len A C 9
+len B C ? hl
+
+## g1c
+pt A 3 0 -
+pt B 1.5 2.6 -
+pt C -1.5 2.6 -
+pt D -3 0 -
+pt E -1.5 -2.6 -
+pt F 1.5 -2.6 -
+poly A B C D E F
+
+## g1c-s
+pt A 3 0 -
+pt B 1.5 2.6 -
+pt C -1.5 2.6 -
+pt D -3 0 -
+pt E -1.5 -2.6 -
+pt F 1.5 -2.6 -
+poly A B C D E F
+seg A C hl
+seg A D hl
+seg A E hl
+dot A
+
+## g2a
+pt A 0 0 sw
+pt B 8 0
+pt C 0 6
+pt H 2.88 3.84 ne
+poly A B C
+right B A C
+seg A H dash hl
+right A H B
+len A B 8
+len A C 6
+len A H h hl flip
+
+## g2c
+pt A 0 0 -
+pt B 0 6 -
+pt C 4 0 -
+pt D 8 0 -
+pt E 8 18 -
+pt F 20 0 -
+seg A B
+seg D E
+seg A F
+seg B C dash
+seg E F dash
+right C A B
+right F D E
+ang B C A hl
+ang E F D hl
+len A B 6
+len A C 4
+len D E ? hl
+len D F 30
+
+## g3a
+pt B 0 0
+pt C 14 0
+pt A 5 12
+poly A B C
+len A B 13
+len B C 14
+len C A 15
+
+## g3a-s
+pt B 0 0
+pt C 14 0
+pt A 5 12
+pt D 5 0 s
+poly A B C
+seg A D dash hl
+right A D C
+len A B 13
+len C A 15
+len B D 5 hl
+len D C 9 hl
+len A D 12 hl flip
+
+## g3b
+pt C 0 0
+pt B 12 0
+pt A 0 5
+pt I 2 2 -
+poly A B C
+right B C A
+circ I 2
+len C B 12
+len C A 5
+
+## g3b-s
+pt C 0 0
+pt B 12 0
+pt A 0 5
+pt I 2 2 se
+pt P 2 0 -
+pt Q 0 2 -
+pt R 2.77 3.85 -
+poly A B C
+circ I 2
+seg I A hl
+seg I B hl
+seg I C hl
+seg I P dash
+seg I Q dash
+seg I R dash
+dot I
+len C B 12
+len C A 5
+len A B 13
+
+## g3c
+pt O 0 0 -
+pt A -2.82 -1.03 sw
+pt B 2.82 -1.03 se
+pt C 0 3 n
+circ O 3
+arc O A B hl
+seg C A
+seg C B
+ang A C B ? hl
+text 0 -3.75 140° hl
+
+## g4a
+pt O 0 0 -
+pt A 6.72 -3.33 se
+pt B -0.5 7.48 n
+pt C 7.5 0 e
+pt D -7.5 0 w
+pt P 4.5 0 n
+circ O 7.5
+seg A B
+seg C D
+dot P
+len A P 4
+len P B 9
+len C P 3 flip
+len P D ? hl
+
+## g4a-s
+pt O 0 0 -
+pt A 6.72 -3.33 se
+pt B -0.5 7.48 n
+pt C 7.5 0 e
+pt D -7.5 0 w
+pt P 4.5 0 n
+circ O 7.5
+seg A B
+seg C D
+seg A C hl
+seg D B hl
+dot P
+ang P A C hl
+ang P D B hl
+
+## g4b
+pt P 0 0 w
+pt A 8 0 sw
+pt B 18 0 se
+pt O 13 0 -
+pt T 11.08 4.62 n
+circ O 5
+seg P T
+seg P B
+dot A
+dot B
+dot T
+len P T 12
+len P A 8
+len A B ? hl
+
+## g4c
+pt B 0 0
+pt C 20 0
+pt A 6.875 7.262 n
+pt D 8 0 s
+poly A B C
+seg A D
+ang B A D α
+ang D A C α
+len A B 10
+len A C 15
+len B D ? hl
+text 14 -1.3 BC_=_20
+
+# ---------- lessons ----------
+
+## les-angle
+pt B 0 0
+pt C 4 0
+pt A 2 5.5
+pt D 7 0
+poly A B C
+seg C D
+tick A B
+tick A C
+ang B A C 40°
+ang A C D ? hl
+
+## les-inscribed
+pt O 0 0 e
+pt A -2.3 -1.93 sw
+pt B 2.3 -1.93 se
+pt C -0.52 2.95 n
+circ O 3
+seg O A hl
+seg O B hl
+seg C A
+seg C B
+ang A O B 2x hl
+ang A C B x
+
+## les-pyth
+pt B 0 0
+pt C 12 0
+pt A 6 8
+pt D 6 0 s
+poly A B C
+seg A D dash hl
+right A D C
+len A B 10
+len A C 10
+len B D 6
+len D C 6
+len A D h hl flip
+
+## les-area
+pt B 0 0
+pt C 12 0
+pt A 6 8
+pt D 6 0 -
+pt E 7.68 5.76 ne
+poly A B C
+seg A D dash
+right A D C
+seg B E hl
+right B E C
+len B C 12
+len A D 8 flip
+len A C 10
+len B E h hl flip
+
+## les-similar
+pt B 0 0
+pt C 10 0
+pt A 4 7.5
+pt D 1.6 3 w
+pt E 7.6 3 e
+poly A B C
+seg D E hl
+ang A D E hl
+ang A B C hl
+len A D 3
+len D B 2
+len B C 10
+len D E ? hl flip
+
+## les-chords
+pt O 0 0 -
+pt A 6.72 -3.33 se
+pt B -0.5 7.48 n
+pt C 7.5 0 e
+pt D -7.5 0 w
+pt P 4.5 0 n
+circ O 7.5
+seg A B
+seg C D
+dot P
+text 0 -9.2 PA_·_PB_=_PC_·_PD hl
+
+## les-power
+pt P 0 0 w
+pt O 8 0 -
+pt A 3.25 2.33 n
+pt B 7.31 5.25 n
+pt C 2.81 -1.04 s
+pt D 11.25 -4.18 se
+circ O 5.29
+seg P B
+seg P D
+dot A
+dot B
+dot C
+dot D
+len P A 4
+len A B 5
+len P C 3 flip
+len C D ? hl flip
+
+## les-bij
+pt S 0 0 sw
+pt T 3 2 ne
+pt _1 1 0 -
+pt _2 2 0 -
+pt _3 2 1 -
+pt _4 3 1 -
+grid 3 2
+path S _1 _2 _3 _4 T hl
+dot S
+dot T
+
+## les-venn
+pt _a -4.2 -3 -
+pt _b 4.2 -3 -
+pt _c 4.2 3.2 -
+pt _d -4.2 3.2 -
+pt F -1.2 0 -
+pt K 1.2 0 -
+poly _a _b _c _d
+circ F 2.2
+circ K 2.2
+text -2.2 0 11
+text 0 0 7 hl
+text 2.2 0 8
+text -1.6 2.6 Football
+text 1.6 2.6 Chess
+text 3.2 -2.5 ?
+
+## c2c
+pt S 0 0 sw
+pt T 4 3 ne
+grid 4 3
+dot S
+dot T
+
+# ---------- counting, number theory, algebra ----------
+
+## c1a-s
+pt _l 0 -1.2 -
+pt _r 3 1 -
+grid 3 1
+text 0.5 0.5 5
+text 1.5 0.5 5
+text 2.5 0.5 5
+text 1.5 -0.7 5_×_5_×_5_=_125 hl
+
+## c1b
+pt a 3 0 -
+pt b 2.6 1.5 -
+pt c 1.5 2.6 -
+pt d 0 3 -
+pt e -1.5 2.6 -
+pt f -2.6 1.5 -
+pt g -3 0 -
+pt h -2.6 -1.5 -
+pt i -1.5 -2.6 -
+pt j 0 -3 -
+pt k 1.5 -2.6 -
+pt l 2.6 -1.5 -
+seg a f
+dot a
+dot b
+dot c
+dot d
+dot e
+dot f
+dot g
+dot h
+dot i
+dot j
+dot k
+dot l
+
+## c1b-s
+pt a 3 0 -
+pt b 2.6 1.5 -
+pt c 1.5 2.6 -
+pt d 0 3 -
+pt e -1.5 2.6 -
+pt f -2.6 1.5 -
+pt g -3 0 -
+pt h -2.6 -1.5 -
+pt i -1.5 -2.6 -
+pt j 0 -3 -
+pt k 1.5 -2.6 -
+pt l 2.6 -1.5 -
+seg a b hl
+seg a c hl
+seg a d hl
+seg a e hl
+seg a f hl
+seg a g hl
+seg a h hl
+seg a i hl
+seg a j hl
+seg a k hl
+seg a l hl
+dot a
+dot b
+dot c
+dot d
+dot e
+dot f
+dot g
+dot h
+dot i
+dot j
+dot k
+dot l
+text 4.6 0 11_each
+
+## c1c-s
+pt _a -4.2 -2.6 -
+pt _b 4.2 -2.6 -
+pt _c 4.2 3.4 -
+pt _d -4.2 3.4 -
+pt T -1.2 0 -
+pt V 1.2 0 -
+poly _a _b _c _d
+circ T 2.2
+circ V 2.2
+text -1.8 2.8 ×3:_33
+text 1.8 2.8 ×5:_20
+text 0 0 ×15:_6 hl
+text 0 -3.3 33_+_20_−_6
+
+## c3a-s
+pt _0 0 0 -
+pt _1 1 0 -
+pt _2 2 0 -
+pt _4 4 0 -
+pt _5 5 0 -
+pt _6 6 0 -
+pt _7 7 0 -
+pt _9 9 0 -
+pt _10 10 0 -
+pt _11 11 0 -
+pt _b1 3 -0.8 -
+pt _t1 3 0.8 -
+pt _b2 8 -0.8 -
+pt _t2 8 0.8 -
+dot _0
+dot _1
+dot _2
+dot _4
+dot _5
+dot _6
+dot _7
+dot _9
+dot _10
+dot _11
+seg _b1 _t1 hl
+seg _b2 _t2 hl
+text 1 -1.8 a_=_3
+text 5.5 -1.8 b_=_4
+text 10 -1.8 c_=_3
+
+## c3b-s
+pt _l 0 -0.9 -
+pt _r 5 2 -
+grid 5 2
+text 0.5 1.5 1,_20
+text 1.5 1.5 2,_19
+text 2.5 1.5 3,_18
+text 3.5 1.5 4,_17
+text 4.5 1.5 5,_16
+text 0.5 0.5 6,_15
+text 1.5 0.5 7,_14
+text 2.5 0.5 8,_13
+text 3.5 0.5 9,_12
+text 4.5 0.5 10,_11
+text 2.5 -0.55 10_boxes,_each_adds_to_21 hl
+
+## nt1b-s
+pt _l -1 -1 -
+pt _r 4 3 -
+grid 4 3
+text 0.5 0.5 1
+text 1.5 0.5 2
+text 2.5 0.5 4
+text 3.5 0.5 8
+text 0.5 1.5 3
+text 1.5 1.5 6
+text 2.5 1.5 12
+text 3.5 1.5 24
+text 0.5 2.5 9
+text 1.5 2.5 18
+text 2.5 2.5 36
+text 3.5 2.5 72 hl
+text 2 -0.5 ×2_→_(4_choices)
+text -0.5 1.5 ×3
+
+## nt1c-s
+pt _3 0 1.6 -
+pt _9 1.6 0 -
+pt _7 0 -1.6 -
+pt _1 -1.6 0 -
+text 0 1.6 3
+text 1.6 0 9
+text 0 -1.6 7
+text -1.6 0 1
+arrow _3 _9 hl
+arrow _9 _7 hl
+arrow _7 _1 hl
+arrow _1 _3 hl
+text 0 0 ×3
+
+## a1b-s
+pt _a -4.2 2.6 -
+pt _b 4.2 0 -
+pt _l -3.4 0.9 -
+pt _r 3.4 0.9 -
+text 0 2.2 1_+_2_+_3_+_…_+_100
+text 0 1.4 100_+_99_+_98_+_…_+_1
+seg _l _r
+text 0 0.4 101_+_101_+_…_+_101 hl
+
+## a1c-s
+pt O 0 0 -
+pt A 10 0 -
+pt B 10 10 -
+pt C 0 10 -
+pt D 7.6 0 -
+pt E 7.6 7.6 -
+pt F 0 7.6 -
+poly O A B C
+poly D A B C F E fill hl
+poly O D E F
+len O A 101
+len O F 99 flip
+text 3.8 3.8 99²
+text 5 8.8 101²_−_99² hl
+
+## a2c-s
+pt O 0 0 -
+pt A 5 0 -
+pt B 5 5 -
+pt C 0 5 -
+pt A2 6 0 -
+pt B2 6 5 -
+pt C2 0 6 -
+pt B3 5 6 -
+pt D 6 6 -
+poly O A B C
+poly A A2 B2 B
+poly C B B3 C2
+poly B B2 D B3 dash fill hl
+len O A n
+len A A2 1
+text 2.5 2.5 n²
+text 5.5 2.5 n
+text 2.5 5.5 n
+text 5.5 5.5 +1 hl
+
+# ---------- more lessons ----------
+
+## les-cycle
+pt _2 0 1.5 -
+pt _4 1.4 -1 -
+pt _1 -1.4 -1 -
+text 0 1.5 2
+text 1.4 -1 4
+text -1.4 -1 1
+arrow _2 _4 hl
+arrow _4 _1 hl
+arrow _1 _2 hl
+text 0 -0.1 ×2_mod_7
+
+## les-odd
+pt _l 0 0 -
+grid 4 4
+pt a0 0 0 -
+pt a1 1 0 -
+pt a2 1 1 -
+pt a3 0 1 -
+poly a0 a1 a2 a3 fill hl
+pt c1 2 0 -
+pt c2 3 0 -
+pt c3 3 3 -
+pt c4 0 3 -
+pt c5 0 2 -
+pt c6 2 2 -
+poly c1 c2 c3 c4 c5 c6 fill hl
+text 0.5 0.5 1
+text 1.5 1.5 3
+text 2.5 2.5 5
+text 3.5 3.5 7
+
+## les-table
+pt O 0 0 -
+pt A 0 2
+pt B -1.9 0.62
+pt C -1.18 -1.62
+pt D 1.18 -1.62
+pt E 1.9 0.62
+circ O 2 dash
+dot A
+dot B
+dot C
+dot D
+dot E

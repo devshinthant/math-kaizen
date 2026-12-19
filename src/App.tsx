@@ -9,13 +9,17 @@ import type { Domain, ErrorTag, ItemKind, Run, Tier } from './lib/types.ts';
 import { Steps } from './components/ui.tsx';
 import { Onboard, PlaceDone } from './screens/Onboarding.tsx';
 import { Progress } from './screens/Progress.tsx';
-import { Concept, Done, RunScreen, type RunActions } from './screens/Session.tsx';
+import { Learn, Lesson, Solution } from './screens/Learn.tsx';
+import { Done, RunScreen, type RunActions } from './screens/Session.tsx';
 import { Settings } from './screens/Settings.tsx';
 import { Today } from './screens/Today.tsx';
 
-type View = 'onboard' | 'today' | 'progress' | 'settings' | 'run' | 'concept' | 'done' | 'placeDone';
+type View = 'onboard' | 'today' | 'learn' | 'progress' | 'settings' | 'run' | 'concept' | 'done' | 'placeDone';
+/** Lessons and solutions open on top of any screen; leaving one returns to what was there. */
+type Page = { k: 'lesson' | 'sol'; id: string };
 const TABS: [View, string, React.ReactNode][] = [
   ['today', 'Today', <><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /></>],
+  ['learn', 'Learn', <><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z" /><path d="M12 6v13.5" /></>],
   ['progress', 'Progress', <path d="M5 20V12M12 20V5M19 20v-5" />],
   ['settings', 'Settings', <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>],
 ];
@@ -25,19 +29,26 @@ export default function App() {
   const S = useAppState();
   const [view, setView] = useState<View>(home());
   const [run, setRun] = useState<Run | null>(null);
+  const [pages, setPages] = useState<Page[]>([]);
   const [toastText, setToastText] = useState('');
   const main = useRef<HTMLElement>(null);
   const toastTimer = useRef<number>(undefined);
 
-  useEffect(() => { main.current?.scrollTo(0, 0); }, [view, run?.t0]);
+  useEffect(() => { main.current?.scrollTo(0, 0); }, [view, run?.t0, pages]);
 
   const toast = (t: string) => {
     setToastText(t);
     clearTimeout(toastTimer.current);
     toastTimer.current = window.setTimeout(() => setToastText(''), 2600);
   };
-  const go = (v: View) => { setRun(null); setView(v); };
-  const play = (r: Run) => { setRun(r); setView('run'); };
+  const go = (v: View) => { setRun(null); setPages([]); setView(v); };
+  const play = (r: Run) => { setPages([]); setRun(r); setView('run'); };
+  const push = (pg: Page) => setPages(ps => [...ps, pg]);
+  const back = () => setPages(ps => ps.slice(0, -1));
+  const openLesson = (id: string) => {
+    update(d => { const h = H[id]; if (h) getH(d, id, h.domains[0]).seen = true; });
+    push({ k: 'lesson', id });
+  };
 
   /* ---------- session flow ---------- */
   const openItem = (): void => {
@@ -106,7 +117,9 @@ export default function App() {
       else startFree(run.p.domain, run.focusH, run.p.id ? [run.p.id] : []);
     },
     quit: () => go(run?.mode === 'place' ? (getState().placed ? 'settings' : 'onboard') : 'today'),
+    learn: openLesson,
   };
+  const tryProblem = (id: string) => { const p = PB[id]; if (p) play(makeRun(p, 'free', 'free', p.heuristic)); };
   const gotConcept = () => {
     update(d => { const s = d.session!, it = s.items[s.i]; if (it.k === 'concept') getH(d, it.h, s.cd).seen = true; s.res[s.i] = { k: 'concept' }; s.i++; });
     openItem();
@@ -116,16 +129,30 @@ export default function App() {
   let screen: React.ReactNode;
   switch (view) {
     case 'onboard': screen = <Onboard onLevel={(t: Tier) => { update(d => setLevel(d, t)); go('today'); }} onPlace={startPlace} />; break;
-    case 'progress': screen = <Progress S={S} />; break;
+    case 'learn': screen = <Learn S={S} onLesson={openLesson} />; break;
+    case 'progress': screen = <Progress S={S} onOpen={id => push({ k: 'sol', id })} onLesson={openLesson} />; break;
     case 'settings': screen = <Settings S={S} onPlace={startPlace} onReset={() => go('onboard')} toast={toast} />; break;
     case 'run': screen = run ? <RunScreen key={run.t0} S={S} run={run} a={actions} /> : null; break;
-    case 'concept': screen = S.session?.items[S.session.i]?.k === 'concept' ? <Concept S={S} onGot={gotConcept} onQuit={() => go('today')} /> : null; break;
+    case 'concept': {
+      const it = S.session?.items[S.session.i];
+      screen = it?.k === 'concept'
+        ? <Lesson key={it.h} S={S} id={it.h} session={{ onGot: gotConcept }} onBack={() => go('today')} onPractice={focusIdea} onOpen={() => {}} onTry={() => {}} />
+        : null;
+      break;
+    }
     case 'done': screen = <Done S={S} onHome={() => go('today')} onMore={() => startFree(weakest(S))} />; break;
     case 'placeDone': screen = <PlaceDone S={S} onStart={() => go('today')} />; break;
     default: screen = null;
   }
-  if (screen === null) screen = <Today S={S} onStart={startToday} onFree={d => startFree(d)} onFocus={focusIdea} />;
-  const tabbed = view === 'today' || view === 'progress' || view === 'settings';
+  if (screen === null) screen = <Today S={S} onStart={startToday} onFree={d => startFree(d)} onFocus={openLesson} onLesson={openLesson} />;
+  const page = pages.at(-1);
+  if (page?.k === 'lesson') {
+    screen = <Lesson key={page.id} S={S} id={page.id} fromRun={view === 'run' && !!run} onBack={back} onPractice={focusIdea}
+      onOpen={id => push({ k: 'sol', id })} onTry={tryProblem} />;
+  } else if (page?.k === 'sol') {
+    screen = <Solution key={page.id} id={page.id} onBack={back} onLesson={openLesson} onPractice={focusIdea} />;
+  }
+  const tabbed = !page && (view === 'today' || view === 'learn' || view === 'progress' || view === 'settings');
 
   return (
     <div id="shell">

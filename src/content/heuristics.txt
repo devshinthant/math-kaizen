@@ -1,114 +1,284 @@
-# Ideas (heuristics). Format:
+# Ideas (heuristics), each one a short lesson. Format:
 # ## id | name | domains | first tier
-# U: one-line summary   X: explanation   C: cue question (repeatable)
+# U: one-line summary   X: explanation paragraph (repeatable)   F: figure for the explanation (optional)
+# W: worked example question   G: worked example figure (optional)   V: worked step (repeatable, in order)
+# T: watch out (common pitfall)   C: cue question (repeatable)
+# Figure ids live in figures.txt. Worked examples must differ from the bank problems.
 
 ## mod | Reduce modulo m | NT | 1
 U: Replace numbers by their remainders, and an infinite question becomes a finite one.
-X: For divisibility or remainders, only $n \bmod m$ matters. Sums, differences and products can be reduced at every step, and powers repeat in cycles. With only $m$ possible remainders, you can often check every case.
+X: For divisibility or remainders, only $n \bmod m$ matters. Sums, differences and products can be reduced at every step, and powers repeat in cycles.
+X: With only $m$ possible remainders, you can often check every case. Write $a \equiv b \pmod m$ when $a$ and $b$ leave the same remainder.
+F: les-cycle
+W: What is the remainder when $2^{50}$ is divided by $7$?
+V: List powers of 2 mod 7: $2, 4, 8 \equiv 1$. Then it repeats: $2, 4, 1, 2, 4, 1, \dots$
+V: Since $2^3 \equiv 1$, any power $(2^3)^k \equiv 1$. And $48 = 3 \cdot 16$, so $2^{48} \equiv 1$.
+V: $2^{50} = 2^{48} \cdot 2^2 \equiv 1 \cdot 4 = 4$. The remainder is $4$.
+T: Reduce the base mod $m$ freely, but not the exponent. The exponent follows the cycle length of the powers (here 3), not $m$.
 C: Does the question only care about divisibility by some $m$?
 C: Which remainders are possible, and can I check them all?
+
 ## primes | Prime factorization | NT | 1
 U: Break numbers into primes to see their structure.
-X: Every positive integer is a unique product of prime powers. Divisors, gcd, lcm, perfect squares and trailing zeros are all easy to read off the exponents.
+X: Every positive integer is a unique product of prime powers, like $360 = 2^3 \cdot 3^2 \cdot 5$.
+X: Divisors, gcd, lcm, perfect squares and trailing zeros are all easy to read off the exponents. A number is a perfect square when every exponent is even, and a cube when every exponent is a multiple of 3. It has $(e_1 + 1)(e_2 + 1)\cdots$ divisors.
+W: What is the smallest positive integer $k$ such that $180k$ is a perfect cube?
+V: Factor: $180 = 2^2 \cdot 3^2 \cdot 5^1$.
+V: A cube needs every exponent to be a multiple of 3. Raise each exponent to the next multiple of 3: $2^3 \cdot 3^3 \cdot 5^3$.
+V: The missing part is $k = 2 \cdot 3 \cdot 5^2 = 150$. Check: $180 \cdot 150 = 27000 = 30^3$.
+T: Look at every prime, including the ones with exponent 1. They are the easiest to miss.
 C: What are the prime exponents here?
 C: Which prime is the scarce one?
+
 ## small | Try small cases | NT,COMB,ALG | 1
 U: Work out the first few cases by hand and look for the pattern.
-X: When a question is about a huge number or a general $n$, compute the answer for $n = 1, 2, 3, 4$. Cycles, recursions and formulas usually show up quickly; then explain why the pattern continues.
+X: When a question is about a huge number or a general $n$, compute the answer for $n = 1, 2, 3, 4$. Cycles, recursions and formulas usually show up quickly.
+X: Then explain why the pattern continues. The explanation is often the real solution.
+F: les-odd
+W: Find $1 + 3 + 5 + \cdots + 99$, the sum of the first 50 odd numbers.
+V: Small cases: $1 = 1$, $1 + 3 = 4$, $1 + 3 + 5 = 9$, $1 + 3 + 5 + 7 = 16$.
+V: These are squares: the first $n$ odd numbers seem to add to $n^2$.
+V: Why: $(n+1)^2 - n^2 = 2n + 1$, the next odd number. Each odd number adds an L-shaped layer that grows an $n \times n$ square into an $(n+1) \times (n+1)$ square.
+V: $99$ is the 50th odd number, so the sum is $50^2 = 2500$.
+T: A pattern from small cases is a guess until you can say why it continues.
 C: What happens for $n = 1, 2, 3$?
 C: Does the sequence repeat or follow a rule?
+
 ## factor | Factor and use identities | ALG,NT | 1
 U: Rewrite expressions as products or with known identities.
-X: Key identities: $a^2 - b^2 = (a-b)(a+b)$, $(a+b)^2 = a^2 + 2ab + b^2$, $a^3 + b^3 = (a+b)^3 - 3ab(a+b)$. Products are easier to reason about than sums: they reveal divisors, signs and zeros.
+X: Key identities: $a^2 - b^2 = (a-b)(a+b)$, $(a+b)^2 = a^2 + 2ab + b^2$, $a^3 + b^3 = (a+b)^3 - 3ab(a+b)$.
+X: Products are easier to reason about than sums: they reveal divisors, signs and zeros. If a product of integers equals a number, each factor must be one of its divisors.
+W: How many pairs of positive integers $(x, y)$ satisfy $x^2 - y^2 = 15$?
+V: Factor: $(x - y)(x + y) = 15$, and $x + y \gt x - y \gt 0$.
+V: Split 15 into two factors: $1 \cdot 15$ or $3 \cdot 5$.
+V: $x - y = 1, x + y = 15$ gives $(8, 7)$. $x - y = 3, x + y = 5$ gives $(4, 1)$.
+V: So there are $2$ pairs. Check: $64 - 49 = 15$ and $16 - 1 = 15$.
+T: Both factors must have the same parity, since they differ by $2y$. Throw away splits like $2 \cdot 6$ when they appear.
 C: Is there a difference of squares or a near-perfect square?
 C: Can I add a constant to make it factor?
+
 ## sym | Symmetry and substitution | ALG | 1
 U: Name the central quantity, or swap variables, to expose structure.
-X: Center a variable ($m-1, m, m+1$), pair terms from both ends, or replace a specific number by a letter. If an equation links $f(x)$ and $f(1-x)$, substitute $x \to 1-x$ to get a second equation.
+X: Center a variable ($m-1, m, m+1$), pair terms from both ends, or replace a specific number by a letter.
+X: If an equation links $f(x)$ and $f(1-x)$, substitute $x \to 1-x$ to get a second equation.
+W: Compute $98 \cdot 102$ without a calculator.
+V: Both numbers sit symmetrically around $100$: $98 = 100 - 2$ and $102 = 100 + 2$.
+V: $(100 - 2)(100 + 2) = 100^2 - 2^2$.
+V: $= 10000 - 4 = 9996$.
+T: The center is often not given. Look for the average of the numbers involved.
 C: Which quantity is the natural center?
 C: What changes if I swap or substitute?
+
 ## case | Count step by step | COMB | 1
 U: Build the object one choice at a time and multiply.
-X: If an object is made by a sequence of choices and the number of options at each step doesn't depend on earlier picks, the total is the product. Check that every object is built exactly once.
+X: If an object is made by a sequence of choices and the number of options at each step doesn't depend on earlier picks, the total is the product.
+X: Check that every object is built exactly once.
+W: A code is two letters followed by two digits, and the two letters must be different. How many codes are there?
+V: First letter: 26 options. Second letter: 25 (any letter but the first).
+V: Each digit: 10 options, with no restriction.
+V: Total: $26 \cdot 25 \cdot 10 \cdot 10 = 65000$.
+T: If an earlier choice changes how many options a later step has (not just which ones), split into cases or choose in a different order.
 C: What are the independent choices?
 C: Does every object get built exactly once?
+
 ## divide | Overcount, then divide | COMB | 1
 U: Count with extra labels, then divide by how many times each object was counted.
-X: Handshakes, committees and words with repeated letters are easier if you first count ordered versions. If every real object was counted exactly $k$ times, divide by $k$.
+X: Handshakes, committees and words with repeated letters are easier if you first count ordered versions.
+X: If every real object was counted exactly $k$ times, divide by $k$.
+F: les-table
+W: In how many ways can 5 people sit around a round table, if rotations of a seating count as the same?
+V: Seat them in a row first: $5! = 120$ orders.
+V: Bend the row into a circle. Each seating can start at any of the 5 seats, so each one was counted 5 times.
+V: $120 / 5 = 24$ seatings.
+T: Dividing only works when every object is counted the same number of times. Check that number before you divide.
 C: Am I counting the same thing several times?
 C: Exactly how many times is each object counted?
+
 ## incexc | Inclusion–exclusion | COMB | 1
 U: Add the parts, subtract the overlaps, add back the triple overlaps.
-X: $|A \cup B| = |A| + |B| - |A \cap B|$. With more sets, alternate signs over intersections. It also counts "none of these happen" by subtracting from the total.
+X: $|A \cup B| = |A| + |B| - |A \cap B|$. With more sets, alternate signs over intersections.
+X: It also counts "none of these happen" by subtracting from the total.
+W: In a class of 30, 18 play football, 15 play chess and 7 play both. How many play neither?
+G: les-venn
+V: $18 + 15 = 33$ counts the 7 who play both twice.
+V: Students who play at least one: $18 + 15 - 7 = 26$.
+V: Neither: $30 - 26 = 4$.
+T: In a diagram, fill the overlap first, then the "only" regions: football only is $18 - 7 = 11$, chess only is $15 - 7 = 8$.
 C: Which items are counted twice?
 C: Is "none of them" easier via the opposite?
+
 ## angle | Angle chasing | GEOM | 1
 U: Fill in angles step by step from basic facts.
-X: Triangle angles sum to $180^\circ$, a straight line to $180^\circ$, around a point to $360^\circ$, and an $n$-gon to $(n-2) \cdot 180^\circ$. An inscribed angle is half its arc. Write every angle you know on the picture.
+X: Triangle angles sum to $180^\circ$, a straight line to $180^\circ$, around a point to $360^\circ$, and an $n$-gon to $(n-2) \cdot 180^\circ$. Equal sides face equal angles.
+X: An inscribed angle is half the central angle on the same arc. Write every angle you know on the picture.
+F: les-inscribed
+W: Triangle $ABC$ has $AB = AC$ and $\angle A = 40^\circ$. Point $D$ lies on line $BC$ beyond $C$. Find $\angle ACD$.
+G: les-angle
+V: $AB = AC$, so the base angles are equal: $\angle B = \angle C$.
+V: Angle sum: $2\angle C = 180 - 40 = 140$, so $\angle ACB = 70^\circ$.
+V: $B, C, D$ are on a straight line: $\angle ACD = 180 - 70 = 110^\circ$.
+T: Shortcut: an exterior angle equals the sum of the two far interior angles, $40 + 70 = 110$.
 C: Which angles can I fill in right now?
 C: Is there a circle hiding in the figure?
+
 ## pyth | Right triangles | GEOM | 1
 U: Drop a perpendicular and use Pythagoras.
-X: $a^2 + b^2 = c^2$. Spot scaled triples like 3-4-5, 5-12-13, 8-15-17. An altitude splits any triangle into two right triangles that share a side.
+X: $a^2 + b^2 = c^2$, where $c$ is the side opposite the right angle. Spot scaled triples like 3-4-5, 5-12-13, 8-15-17.
+X: An altitude splits any triangle into two right triangles that share a side.
+W: A triangle has sides $10$, $10$ and $12$. Find its area.
+G: les-pyth
+V: Drop the altitude $h$ from the top vertex. In an isosceles triangle it lands at the middle of the base, splitting $12$ into $6 + 6$.
+V: Pythagoras in one half: $h^2 + 6^2 = 10^2$, so $h^2 = 64$ and $h = 8$. (A 6-8-10 triangle: 3-4-5 doubled.)
+V: Area $= \frac12 \cdot 12 \cdot 8 = 48$.
+T: $c$ must be the longest side, opposite the right angle. $a^2 + b^2 = c^2$ is false for the other sides.
 C: Where can I create a right angle?
 C: Is this a scaled Pythagorean triple?
+
 ## comp | Count the complement | COMB | 2
 U: If "at least one" is messy, count "none" and subtract.
-X: Total minus the bad cases is often far easier than adding up all the good cases. "At least one", "not all" and "some" are strong signals.
+X: Total minus the bad cases is often far easier than adding up all the good cases.
+X: "At least one", "not all" and "some" are strong signals.
+W: How many three-digit numbers have at least one even digit?
+V: Total three-digit numbers: $999 - 99 = 900$.
+V: The opposite: every digit odd. Each of the three digits has 5 choices ($1, 3, 5, 7, 9$), so $5^3 = 125$.
+V: At least one even digit: $900 - 125 = 775$.
+T: Count the total and the opposite under the same rules. Here the first digit can't be $0$ in the total, and $0$ is not odd, so nothing breaks.
 C: Is the opposite condition simpler?
 C: What is the total without restrictions?
+
 ## bij | Encode as something countable | COMB | 2
 U: Match the objects one-to-one with words, subsets or stars and bars.
-X: A lattice path is a word of R's and U's; splitting $n$ identical items into $k$ groups is a row of stars and bars, $\binom{n+k-1}{k-1}$. A clever shift can turn a constraint into a free choice.
+X: A lattice path is a word of R's and U's. Splitting $n$ identical items into $k$ groups is a row of stars and bars, $\binom{n+k-1}{k-1}$.
+X: A clever shift can turn a constraint into a free choice.
+W: How many shortest grid paths go from $(0,0)$ to $(3,2)$, moving one unit right (R) or up (U) at a time?
+G: les-bij
+V: Every such path makes exactly 3 R moves and 2 U moves: 5 moves in total. The highlighted path is RRURU.
+V: So each path is a 5-letter word with three R's and two U's, and each such word is a path.
+V: Choose which 2 of the 5 positions are U: $\binom{5}{2} = 10$ paths.
+T: Make sure the encoding goes both ways: every object gives a word and every word gives an object.
 C: Can each object be written as a word or a choice?
 C: Is the encoding truly one-to-one?
+
 ## area | Area two ways | GEOM | 2
 U: Compute one area in two ways to find a hidden length.
-X: Base × height in two directions, $r \cdot s$ for the inradius, or comparing triangles that share a height: an area identity turns into an equation. Triangles with the same height have areas in the ratio of their bases.
+X: Base × height in two directions, $r \cdot s$ for the inradius, or comparing triangles that share a height: an area identity turns into an equation.
+X: Triangles with the same height have areas in the ratio of their bases.
+W: Triangle $ABC$ has $AB = AC = 10$ and $BC = 12$. Find the height $h$ from $B$ to side $AC$.
+G: les-area
+V: Using base $BC$: the height from $A$ is $8$ (it's the 6-8-10 split from the right-triangles lesson), so the area is $\frac12 \cdot 12 \cdot 8 = 48$.
+V: Using base $AC$: the area is also $\frac12 \cdot 10 \cdot h = 5h$.
+V: $5h = 48$, so $h = 9.6$.
+T: Pair each base with its own height: the height must be perpendicular to the side you call the base.
 C: Which area can I compute two different ways?
 C: Do two triangles share a height?
+
 ## similar | Similar triangles | GEOM | 2
 U: Equal angles give proportional sides.
-X: Parallel lines, shared angles and right angles create similar triangles. Once you have similarity, write the ratio of matching sides carefully: match vertex to vertex.
+X: Parallel lines, shared angles and right angles create similar triangles.
+X: Once you have similarity, write the ratio of matching sides carefully: match vertex to vertex.
+W: In triangle $ABC$, $D$ is on $AB$ and $E$ is on $AC$ with $DE$ parallel to $BC$. $AD = 3$, $DB = 2$ and $BC = 10$. Find $DE$.
+G: les-similar
+V: $DE \parallel BC$, so $\angle ADE = \angle ABC$, and both triangles share $\angle A$. Triangles $ADE$ and $ABC$ are similar.
+V: Matching sides: $\frac{DE}{BC} = \frac{AD}{AB} = \frac{3}{3 + 2} = \frac35$.
+V: $DE = \frac35 \cdot 10 = 6$.
+T: Use the whole side $AB = 5$, not $DB = 2$. Ratios compare matching sides of the two triangles.
 C: Which two triangles have the same angles?
 C: Which sides correspond?
+
 ## gcd | Euclid: shrink the problem | NT | 3
 U: Subtract multiples to shrink a gcd or divisibility question.
-X: $\gcd(a, b) = \gcd(b, a - kb)$. The same idea works for expressions: to test whether $n + 10$ divides $f(n)$, replace $f(n)$ by its remainder. Exponents follow Euclid too: $\gcd(2^a - 1, 2^b - 1) = 2^{\gcd(a,b)} - 1$.
+X: $\gcd(a, b) = \gcd(b, a - kb)$. The same idea works for expressions: to test whether $n + 10$ divides $f(n)$, replace $f(n)$ by its remainder.
+X: Exponents follow Euclid too: $\gcd(2^a - 1, 2^b - 1) = 2^{\gcd(a,b)} - 1$.
+W: Find $\gcd(1071, 462)$.
+V: $1071 - 2 \cdot 462 = 147$, so $\gcd(1071, 462) = \gcd(462, 147)$.
+V: $462 - 3 \cdot 147 = 21$, so this is $\gcd(147, 21)$.
+V: $147 = 7 \cdot 21$, so the gcd is $21$.
+T: Keep going until the remainder is $0$. The last nonzero remainder is the gcd.
 C: What can I subtract without changing the gcd?
 C: What is the remainder when I divide?
+
 ## vieta | Vieta's formulas | ALG | 3
 U: Get sums and products of roots straight from the coefficients.
-X: For $x^2 - px + q$, the roots satisfy $r + s = p$, $rs = q$. For a cubic $x^3 + ax^2 + bx + c$: sum $= -a$, pair-sum $= b$, product $= -c$. Also $P(k) = \prod (k - r_i)$ evaluates products over roots.
+X: For $x^2 - px + q$, the roots satisfy $r + s = p$, $rs = q$. For a cubic $x^3 + ax^2 + bx + c$: sum $= -a$, pair-sum $= b$, product $= -c$.
+X: Also $P(k) = \prod (k - r_i)$ evaluates products over roots.
+W: The roots of $x^2 - 5x + 2 = 0$ are $r$ and $s$. Find $\frac1r + \frac1s$.
+V: Vieta: $r + s = 5$ and $rs = 2$.
+V: Combine the fractions: $\frac1r + \frac1s = \frac{r + s}{rs}$.
+V: $= \frac52$. No need to find the roots, which are messy square roots.
+T: Watch the signs: for $x^2 + bx + c$ the sum of roots is $-b$, not $b$.
 C: Is the target symmetric in the roots?
 C: Would evaluating the polynomial at a value help?
+
 ## tele | Telescoping | ALG | 3
 U: Split each term into a difference so neighbours cancel.
-X: $\frac{1}{k(k+1)} = \frac1k - \frac1{k+1}$ and similar splits make long sums collapse to first minus last. Partial fractions and rationalising often reveal the split.
+X: $\frac{1}{k(k+1)} = \frac1k - \frac1{k+1}$ and similar splits make long sums collapse to first minus last.
+X: Partial fractions and rationalising often reveal the split.
+W: Compute $\frac{1}{\sqrt1 + \sqrt2} + \frac{1}{\sqrt2 + \sqrt3} + \cdots + \frac{1}{\sqrt{99} + \sqrt{100}}$.
+V: Rationalise one term: multiply top and bottom by $\sqrt{k+1} - \sqrt k$. The bottom becomes $(k + 1) - k = 1$.
+V: So each term is $\sqrt{k+1} - \sqrt{k}$.
+V: The sum is $(\sqrt2 - \sqrt1) + (\sqrt3 - \sqrt2) + \cdots + (\sqrt{100} - \sqrt{99})$. Everything cancels except $\sqrt{100} - \sqrt1 = 9$.
+T: Write out the first two and last two terms to see exactly which pieces survive.
 C: Can each term be written as $f(k) - f(k+1)$?
 C: What survives after cancelling?
+
 ## pigeon | Pigeonhole | COMB | 3
 U: More pigeons than boxes forces two in one box.
-X: To guarantee something, design boxes so two items in the same box give what you want. Then show both halves: an example one short that avoids it, and why one more forces it.
+X: To guarantee something, design boxes so two items in the same box give what you want.
+X: Then show both halves: an example one short that avoids it, and why one more forces it.
+W: A drawer has socks in 4 colours. How many socks must you take, without looking, to be sure of a matching pair?
+V: Boxes: the 4 colours. A matching pair means two socks in the same box.
+V: With 4 socks you could get one of each colour, so 4 is not enough.
+V: With 5 socks in 4 boxes, some box gets two. The answer is $5$.
+T: "Be sure" questions need both halves: the worst case that just fails, and the argument that one more always works.
 C: What should the boxes be?
 C: What is the largest selection that avoids it?
+
 ## invar | Invariants | COMB | 3
 U: Find a quantity that never changes under the moves.
-X: When a process repeats moves, look for something preserved: a sum, a parity, a product, a remainder. The final state must have the same value as the start.
+X: When a process repeats moves, look for something preserved: a sum, a parity, a product, a remainder.
+X: The final state must have the same value as the start.
+W: The numbers $1, 2, \dots, 10$ are on a board. A move erases two numbers and writes their difference. After 9 moves one number is left. Can it be $0$?
+V: Track the parity of the sum. Replacing $a, b$ by $a - b$ changes the sum by $-2b$, an even number.
+V: So the sum stays odd or stays even. At the start it is $1 + 2 + \cdots + 10 = 55$, which is odd.
+V: The last number must be odd, so it can never be $0$.
+T: Test a candidate invariant on one move before relying on it.
 C: What stays the same after each move?
 C: Can I rewrite the move as a product or sum?
+
 ## recur | Find a recursion | COMB | 4
 U: Split on the last element to relate the answer for $n$ to smaller cases.
-X: Count objects of size $n$ by what happens at the end: is $n$ used or not? This often gives $a_n = a_{n-1} + a_{n-2}$ or similar, which you can compute quickly.
+X: Count objects of size $n$ by what happens at the end: is $n$ used or not?
+X: This often gives $a_n = a_{n-1} + a_{n-2}$ or similar, which you can compute quickly.
+W: You climb 6 stairs, taking 1 or 2 steps at a time. In how many ways can you reach the top?
+V: Let $a_n$ be the number of ways to climb $n$ stairs. The last move is 1 step (from stair $n - 1$) or 2 steps (from stair $n - 2$).
+V: So $a_n = a_{n-1} + a_{n-2}$, with $a_1 = 1$ and $a_2 = 2$.
+V: $a_3 = 3$, $a_4 = 5$, $a_5 = 8$, $a_6 = 13$.
+T: Check the first values by hand. Most recursion mistakes are in the starting cases.
 C: What happens to the last element?
 C: Do small cases match a known sequence?
+
 ## amgm | AM–GM | ALG | 4
 U: The average is at least the geometric mean; balance terms to find extremes.
-X: For non-negative $a, b$: $\frac{a+b}{2} \ge \sqrt{ab}$, with equality when $a = b$. When a product is fixed, the sum is smallest when the terms are equal.
+X: For non-negative $a, b$: $\frac{a+b}{2} \ge \sqrt{ab}$, with equality when $a = b$.
+X: When a product is fixed, the sum is smallest when the terms are equal.
+W: A rectangle has area $36$. What is its smallest possible perimeter?
+V: Let the sides be $a$ and $b$, with $ab = 36$. The perimeter is $2(a + b)$.
+V: AM–GM: $a + b \ge 2\sqrt{ab} = 2 \cdot 6 = 12$.
+V: Equality when $a = b = 6$, a square. The smallest perimeter is $24$.
+T: A bound only counts as the minimum if equality can actually happen. Always find the case where it does.
 C: Is some product constant?
 C: When are the terms equal?
+
 ## power | Power of a point | GEOM | 4
 U: Through a point, products of segment lengths to a circle are equal.
-X: Chords through an inside point: $AP \cdot PB = CP \cdot PD$. From an outside point: $PA \cdot PB = PT^2$ for a tangent $PT$. Both come from similar triangles.
+X: Chords through an inside point: $AP \cdot PB = CP \cdot PD$.
+F: les-chords
+X: From an outside point: $PA \cdot PB = PC \cdot PD$ for two secants, and $PA \cdot PB = PT^2$ for a tangent $PT$. Every version comes from a pair of similar triangles.
+W: From a point $P$ outside a circle, one line meets the circle at $A$ and $B$ with $PA = 4$ and $AB = 5$. Another meets it at $C$ and $D$ with $PC = 3$. Find $CD$.
+G: les-power
+V: Measure each secant from $P$: $PB = PA + AB = 9$.
+V: Power of a point: $PA \cdot PB = PC \cdot PD$, so $4 \cdot 9 = 3 \cdot PD$ and $PD = 12$.
+V: $CD = PD - PC = 12 - 3 = 9$.
+T: From an outside point, multiply whole lengths from $P$ ($PA \cdot PB$), not the near part times the chord ($PA \cdot AB$).
 C: Do two lines through one point meet the same circle?
 C: Is there a tangent?

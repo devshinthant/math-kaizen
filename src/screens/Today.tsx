@@ -3,6 +3,7 @@ import { shownStreak } from '../lib/engine.ts';
 import { today } from '../lib/dates.ts';
 import { DOMAINS, DOMAIN_NAME, type Domain, type SessionItem, type UserState } from '../lib/types.ts';
 import { DomainRows } from '../components/ui.tsx';
+import { nextIdea } from './Learn.tsx';
 
 export const ITEM_LABEL = { drill: 'Warm-up', review: 'Review', concept: 'New idea', core: 'Core problem', stretch: 'Stretch' } as const;
 const PLACEHOLDER: SessionItem[] = [
@@ -17,9 +18,10 @@ function detail(it: SessionItem) {
   return p ? `${DOMAIN_NAME[p.domain]} · T${p.tier}` : '';
 }
 
-export function Today({ S, onStart, onFree, onFocus }: {
-  S: UserState; onStart: () => void; onFree: (d: Domain) => void; onFocus: (h: string) => void;
+export function Today({ S, onStart, onFree, onFocus, onLesson }: {
+  S: UserState; onStart: () => void; onFree: (d: Domain) => void; onFocus: (h: string) => void; onLesson: (h: string) => void;
 }) {
+  const next = nextIdea(S);
   const s = S.session?.date === today() ? S.session : null;
   const items = s ? s.items : PLACEHOLDER;
   const i = s ? (s.done ? items.length : s.i) : -1;
@@ -42,6 +44,13 @@ export function Today({ S, onStart, onFree, onFocus }: {
       <p className="mute small note">
         {s?.done ? 'Today’s session is done. Extra problems still count toward your ratings.' : 'About 15 minutes: 3 warm-ups, 1 new idea, 1 core problem, 1 stretch.'}
       </p>
+      {next && <>
+        <h2>Learn something new</h2>
+        <button className="next" onClick={() => onLesson(next.id)}>
+          <small>Lesson · {next.domains.map(d => DOMAIN_NAME[d]).join(', ')}</small>
+          <b>{next.name}</b>
+        </button>
+      </>}
       {weak.length > 0 && <>
         <h2>Needs work</h2>
         <div className="chips">{weak.map(h => <button key={h.id} className="chip tool" onClick={() => onFocus(h.id)}>{h.name}</button>)}</div>

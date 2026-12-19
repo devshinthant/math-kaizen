@@ -114,3 +114,35 @@ textarea{width:100%;min-height:80px;padding:10px;margin:8px 0}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.chip:active,.lvb:active{transform:none}}
+
+/* learn */
+.next{display:grid;gap:2px;width:100%;text-align:left;padding:14px 16px;margin:6px 0 4px;border:0;border-radius:16px;background:var(--acc2);cursor:pointer}
+.next small{font-size:13px;color:var(--bad);font-weight:600}
+.next b{font-size:19px}
+.next span{font-size:14px;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 0;border:0;background:none;text-align:left;cursor:pointer}
+.row>div{flex:1}
+.hl li:has(>.row){padding:0}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+.wsteps{padding-left:22px;margin:12px 0}
+.wsteps li{margin-bottom:8px;padding-left:2px}
+.wsteps li:last-child{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.warnbox{background:var(--badbg);border-radius:14px;padding:10px 14px}
+.link{display:block;width:100%;min-height:44px;margin-top:4px;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sol .link{text-align:left;padding:0;color:var(--ink)}
+
+/* figures */
+.fig{display:block;width:100%;max-width:340px;max-height:250px;margin:14px auto 4px;overflow:visible;color:var(--ink)}
+.fig polygon,.fig polyline,.fig line,.fig circle,.fig path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fig .thin{stroke-width:1.5}
+.fig .dash{stroke-dasharray:6 5}
+.fig .grid{stroke:var(--line);stroke-width:1.5}
+.fig .hl{stroke:var(--acc)}
+.fig .fill{fill:var(--acc);fill-opacity:.14}
+.fig .dot,.fig .head{fill:currentColor;stroke:none}
+.fig .head.hl{fill:var(--acc)}
+.fig text{fill:currentColor;stroke:none;font:500 15px Figtree,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.fig text.hl{fill:var(--acc);stroke:none;font-weight:700}
+.fig text.pl{font-style:italic;font-weight:600}
+@media (prefers-reduced-motion:reduce){.wsteps li:last-child{animation:none}}
